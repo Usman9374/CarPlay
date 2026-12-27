@@ -15,7 +15,7 @@
     <string name="carlink_setup_badge" translatable="false">%1$s · %2$s</string>
 
     <!-- 1 Hello -->
-    <string name="carlink_setup_welcome_eyebrow" translatable="false">CARLINK</string>
+    <string name="carlink_setup_welcome_eyebrow" translatable="false">CARPLAY</string>
     <string name="carlink_setup_welcome_title">Your phone, on this screen.</string>
     <string name="carlink_setup_welcome_body">The app shows CarPlay for an iPhone and Android Auto for an Android phone. Setup takes about two minutes. You can stop any time.</string>
     <string name="carlink_setup_welcome_start">Start</string>

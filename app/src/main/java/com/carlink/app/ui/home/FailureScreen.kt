@@ -174,7 +174,6 @@ internal fun failureFix(action: FailureAction, ui: HomeUi, actions: HomeActions,
         FailureAction.PICTURE_SETTINGS -> fix(R.string.carlink_home_fix_picture_settings, R.drawable.carlink_ic_tune, onClick = actions::openPictureSettings)
         FailureAction.OTHER_PHONE -> fix(R.string.carlink_home_another_phone, R.drawable.carlink_ic_devices, onClick = actions::openPhones)
         FailureAction.DIAGNOSTICS -> fix(R.string.carlink_home_diagnostics, R.drawable.carlink_ic_monitor_heart) { actions.navigate(Route.DIAGNOSTICS) }
-        FailureAction.APPLE_CHIP -> fix(R.string.carlink_home_fix_apple_chip, R.drawable.carlink_ic_tune, onClick = actions::openConnectionSettings)
     }
 }
 

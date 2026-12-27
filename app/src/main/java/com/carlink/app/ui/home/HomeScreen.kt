@@ -233,8 +233,6 @@ internal interface HomeActions {
     /** Picture becomes Light, and the phone connects again. */
     fun useLightPicture() = openHome()
     fun openPictureSettings() = openHome()
-    /** Settings › Connection, where the stereo's Apple chip is. */
-    fun openConnectionSettings() = openHome()
     /** Android's page of CarLink, with its permissions. */
     fun openAppPage() = openHome()
     /** Android's page of the Android Auto app: Force stop for its stuck head unit server (#221). */
@@ -329,7 +327,6 @@ fun HomeScreen(vm: CarLinkViewModel, navigate: (Route) -> Unit,
             override fun useWifi(method: ConnectionMethod, ssid: String, password: String, replaces: String?) = vm.useWifi(method, ssid, password, replaces)
             override fun useLightPicture() = vm.useLightPicture()
             override fun openPictureSettings() = openSettings(com.carlink.core.settings.SettingsCategory.DISPLAY)
-            override fun openConnectionSettings() = openSettings(com.carlink.core.settings.SettingsCategory.CONNECTION)
             override fun openAndroidAutoInfo() = vm.openAndroidAutoInfo()
             override fun openAppPage() { runCatching { appPage.launch(vm.appPageIntent()) }.onFailure { vm.openAppSettings() } }
             override fun setUsbCharging(current: com.shilapi.xcertplay.UsbChargingCurrent) = vm.setUsbCharging(current)

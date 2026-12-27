@@ -1,7 +1,6 @@
 package com.carlink.core.settings
 
 import android.content.Context
-import com.carlink.core.detect.HeadUnitDetector
 import com.carlink.core.core.Engine
 import com.shilapi.xcertplay.AirPlayPersistence
 
@@ -166,7 +165,7 @@ class UnifiedSettingsStore(context: Context) {
         callLevelDb = prefs.getInt("call_level_db", 0),
         callAudioAsMedia = prefs.getBoolean("call_audio_as_media", false),
         resumeMusic = prefs.getBoolean("resume_music", false),
-        useBoardMfi = prefs.getBoolean("use_board_mfi", HeadUnitDetector.isAutochips),
+        useBoardMfi = prefs.getBoolean("use_board_mfi", false),
         boardMfiPath = prefs.getString("board_mfi_path", "")!!,
         duckMusicForDirections = prefs.getBoolean("duck_music_directions", true),
         sameWifiWired = prefs.getBoolean("same_wifi_wired", false),

@@ -51,8 +51,8 @@
 
     <string name="carlink_home_try_again">Try again</string>
     <string name="carlink_home_diagnostics">Diagnostics</string>
-    <string name="carlink_home_error_auth_title">CarPlay needs the Apple chip</string>
-    <string name="carlink_home_error_auth_body">CarPlay signs in with this stereo’s own Apple chip, and the app can’t use it yet. Open the chip settings to see why and to allow it.</string>
+    <string name="carlink_home_error_auth_title">CarPlay can’t sign in</string>
+    <string name="carlink_home_error_auth_body">CarPlay signs in with an Apple identity this build doesn’t have. Diagnostics explains how to add it.</string>
     <string name="carlink_home_error_iphone_title">Pair your iPhone first</string>
     <string name="carlink_home_error_iphone_body">Pair it once over Bluetooth, or try a USB cable: that needs no pairing.</string>
     <string name="carlink_home_error_hotspot_details_title">Add the car hotspot</string>
@@ -470,5 +470,4 @@
     <string name="carlink_message_direct_keep">Keep using it</string>
     <string name="carlink_message_direct_kept">The connection type is now Wi-Fi Direct. Change it in Settings › Connection.</string>
     <string name="carlink_message_light_picture">Picture is now set to Light. Change it in Settings › Display.</string>
-    <string name="carlink_home_fix_apple_chip">Chip settings</string>
 </resources>

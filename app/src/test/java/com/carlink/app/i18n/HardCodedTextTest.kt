@@ -16,13 +16,13 @@ class HardCodedTextTest {
     /** File → literals that are not a driver's text, or that no language changes. */
     private val allowed: Map<String, Set<String>> = mapOf(
         // Android's names for windows and media sessions, in dumpsys and other apps' lists only.
-        "CarLinkApplication.kt" to setOf("CarLink Android Auto", "CarLink CarPlay"),
+        "CarLinkApplication.kt" to setOf("CarPlay app Android Auto", "CarPlay app"),
         "switcher/ScreenDimmer.kt" to setOf("CarLink dimmer"),
         "switcher/OverlayWindows.kt" to setOf("CarLink switcher", "CarLink switcher panel", "CarLink switch prompt"),
         // Android's own value for an unknown network, compared with, never shown.
         "ui/home/HomeFlow.kt" to setOf("<unknown ssid>"),
         // A release's name.
-        "update/ReleaseInfo.kt" to setOf("CarLink \$version"),
+        "update/ReleaseInfo.kt" to setOf("CarPlay \$version"),
         // A failed download's cause for the log; the dialog has its own words (UpdateDialog).
         "update/UpdateHttp.kt" to setOf("updates use HTTPS only", "HTTP \${answer.code}"),
         // A source's name for the log (Diagnostics has DetectedTexts.kt), a comparison, and iOS's own name.
