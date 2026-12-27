@@ -87,6 +87,7 @@ object AirPlayPersistence {
     private const val KEY_CAR_BLUETOOTH_AUDIO = "car_bluetooth_audio"
     /** Read by CarPlayController under the same name. */
     private const val KEY_CAR_MUSIC_LINK_DROP = "car_music_link_drop"
+    private const val KEY_CAR_CALL_LINK_DROP = "car_call_link_drop" // CarPlay
     private const val KEY_CALL_ECHO_CANCELLATION = "call_echo_cancellation"
     private const val KEY_CALL_VOICE_FILTER = "call_voice_filter"
     private const val KEY_CALL_SPEAKERPHONE = "call_speakerphone"
@@ -834,6 +835,18 @@ object AirPlayPersistence {
     fun saveCarMusicLinkDrop(context: Context, enabled: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_CAR_MUSIC_LINK_DROP, enabled).apply()
     }
+
+    /** CarPlay: drop the car's own hands-free link to the session's iPhone while CarPlay runs, so calls stay in CarPlay. */
+    fun loadCarCallLinkDrop(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_CAR_CALL_LINK_DROP, false)
+
+    fun saveCarCallLinkDrop(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_CAR_CALL_LINK_DROP, enabled).apply()
+    }
+
+    /** CarPlay: whether anyone has set [loadCarCallLinkDrop] yet; the host turns it on by default for some stereos. */
+    fun hasCarCallLinkDrop(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).contains(KEY_CAR_CALL_LINK_DROP)
 
     fun loadSmoothVideo(context: Context): Boolean =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_SMOOTH_VIDEO, false)

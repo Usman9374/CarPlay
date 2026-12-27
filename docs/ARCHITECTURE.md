@@ -2,7 +2,7 @@
 
 How CarLink is put together: the modules, the processes, how a phone is detected and how a
 session runs. For the rules that keep it this way, see
-[`.claude/skills/carlink-dev/SKILL.md`](../.claude/skills/carlink-dev/SKILL.md); for the current
+[CLAUDE.md](../CLAUDE.md); for the current
 connection design and its reasoning, [design/REBUILD_V2.md](../design/REBUILD_V2.md).
 
 ## Processes and modules
@@ -63,8 +63,8 @@ tablet** (Material 3 sizes).
 What the driver sees of this (which phone gets which engine, Wi-Fi Direct first, automatic
 reconnection, the switch prompt, one engine at a time) is described in
 [USER_GUIDE.md › How connections work](USER_GUIDE.md#how-connections-work). The rules behind it
-(`SessionManager`, `WirelessPolicy`, `PathMemory`, the stall playbook) are in the `carlink-dev`
-skill and [design/REBUILD_V2.md](../design/REBUILD_V2.md).
+(`SessionManager`, `WirelessPolicy`, `PathMemory`, the stall playbook) are in the comments of
+`SessionManager` and in [design/REBUILD_V2.md](../design/REBUILD_V2.md).
 
 ## Android 17 background audio
 

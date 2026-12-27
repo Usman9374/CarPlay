@@ -187,4 +187,36 @@ class CarMusicLinkGuardTest {
             assertTrue(line.contains("car Bluetooth music dropped for this session's iPhone"))
         }
     }
+
+    /** CarPlay: the hands-free link goes through the same guard, in words of its own. */
+    @Test
+    fun theCallsLinkIsDroppedAndRestoredLikeTheMusicLink() {
+        val journal = FakeJournal()
+        fun guard() = CarMusicLinkGuard(journal, CarBluetoothLinkKind.CALLS.what, CarBluetoothLinkKind.CALLS.consequence)
+        val link = FakeLink(up = listOf(phone))
+        assertTrue(guard().drop(link, phone).startsWith("car Bluetooth calls dropped"))
+        // The app was killed during the call-free session: a new guard still knows what to hand back.
+        link.up = emptyList()
+        assertEquals("car Bluetooth calls reconnect requested", guard().restore(link))
+        assertEquals(listOf(phone), link.connectedAgain)
+        assertNull(journal.address)
+    }
+
+    @Test
+    fun aStereoThatKeepsItsCallsLinkIsReportedAndOwedNothing() {
+        for (answer in listOf(false, null)) {
+            val journal = FakeJournal()
+            val guard = CarMusicLinkGuard(journal, CarBluetoothLinkKind.CALLS.what, CarBluetoothLinkKind.CALLS.consequence)
+            val line = guard.drop(FakeLink(up = listOf(phone), disconnectResult = answer), phone)
+            assertTrue(line, line.endsWith("calls may play over the car's own Bluetooth"))
+            assertFalse(guard.dropped)
+            assertNull(journal.address)
+        }
+    }
+
+    @Test
+    fun theTwoLinksNeverShareAProfileOrARestoreNote() {
+        val (music, calls) = CarBluetoothLinkKind.entries
+        assertTrue(music.profile != calls.profile && music.prefs != calls.prefs && music.action != calls.action)
+    }
 }

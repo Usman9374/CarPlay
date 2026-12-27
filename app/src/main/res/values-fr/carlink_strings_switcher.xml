@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Floating switcher: the round button over CarPlay / Android Auto and the panel it opens. -->
-    <string name="carlink_switcher_bubble">Menu CarLink</string>
+    <string name="carlink_switcher_bubble">Menu CarPlay</string>
     <!-- %1$s: the running engine, %2$s: the engine that starts, %3$s: the phone switched to. -->
     <string name="carlink_switcher_switch_body">%1$s va s’arrêter. %2$s va démarrer sur %3$s.</string>
     <!-- %1$s: the phone (or the engine when the phone has no name). -->
@@ -17,7 +17,7 @@
     <string name="carlink_switcher_stereo_apps_value">Écran d’accueil</string>
     <!-- The CarLink tile's value: it opens CarLink's Home. -->
     <string name="carlink_switcher_open">Ouvrir</string>
-    <string name="carlink_switcher_open_carlink">Ouvrir CarLink</string>
+    <string name="carlink_switcher_open_carlink">Ouvrir CarPlay</string>
     <string name="carlink_switcher_reconnecting">Reconnexion</string>
     <!-- %1$d: the step, %2$d: the number of steps. -->
     <string name="carlink_switcher_step_of">Étape %1$d sur %2$d</string>

@@ -49,6 +49,8 @@ internal enum class FailureAction {
     APP_PAGE,
     OTHER_PHONE,
     DIAGNOSTICS,
+    /** Settings › Connection, where the stereo's Apple chip is found and allowed. */
+    APPLE_CHIP,
 }
 
 /** What decides a failure's fixes. */
@@ -111,7 +113,7 @@ internal fun failureActions(f: FailureFacts): List<FailureAction> {
 
     val actions = when (problem) {
         // Nothing here brings the files: Diagnostics names them, and an Android phone needs none.
-        LinkProblem.CARPLAY_AUTH_MISSING -> of(FailureAction.DIAGNOSTICS, FailureAction.OTHER_PHONE)
+        LinkProblem.CARPLAY_AUTH_MISSING -> of(FailureAction.APPLE_CHIP, FailureAction.DIAGNOSTICS, FailureAction.OTHER_PHONE)
         LinkProblem.CARPLAY_AUTH_FAILED -> retry + of(wireless, cable)
         // Every way to an iPhone needs the chip; an Android phone does not.
         LinkProblem.MFI_CHIP_SILENT -> retry + of(FailureAction.OTHER_PHONE, FailureAction.DIAGNOSTICS)

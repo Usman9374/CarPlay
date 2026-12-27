@@ -1,16 +1,16 @@
 name: Bug report
-description: CarLink does not connect, drops, shows something wrong or crashes.
+description: The app does not connect, drops, shows something wrong or crashes.
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting. First check [Troubleshooting](https://github.com/F-e-n-y-x/CarLink/blob/main/docs/TROUBLESHOOTING.md): Home's message is usually explained there.
-        **Do not post Wi-Fi or hotspot passwords.** Security problems go to [SECURITY.md](https://github.com/F-e-n-y-x/CarLink/blob/main/SECURITY.md), not here.
+        Thanks for reporting. First check [Troubleshooting](https://github.com/Usman9374/CarPlay/blob/main/docs/TROUBLESHOOTING.md): Home's message is usually explained there.
+        **Do not post Wi-Fi or hotspot passwords.** Security problems go to [SECURITY.md](https://github.com/Usman9374/CarPlay/blob/main/SECURITY.md), not here.
   - type: input
     id: version
     attributes:
-      label: CarLink version
+      label: App version
       description: Settings › About. Say if it is not the official release APK.
       placeholder: "1.0.0"
     validations:
@@ -29,13 +29,13 @@ body:
       placeholder: "iPhone 13, iOS 26.5 / Samsung Galaxy S25 Ultra, Android 16"
     validations:
       required: true
-  # Text inputs, not dropdowns: CarLink's in-app report fills them from the failed session, and
+  # Text inputs, not dropdowns: the app's in-app report fills them from the failed session, and
   # dropdowns arrived contradicting it (#74, #75, #78-#80).
   - type: input
     id: projection
     attributes:
       label: CarPlay or Android Auto
-      description: "CarPlay, Android Auto, Both, or Neither (CarLink's own screens)"
+      description: "CarPlay, Android Auto, Both, or Neither (the app's own screens)"
       placeholder: "Android Auto"
     validations:
       required: true
@@ -50,8 +50,8 @@ body:
   - type: input
     id: car_brand
     attributes:
-      label: Car brand chosen in CarLink
-      description: Settings › Car › Car brand. Only BYD changes CarLink's behaviour.
+      label: Car brand chosen in the app
+      description: Settings › Car › Car brand. Only BYD changes the app's behaviour.
       placeholder: "Other / Generic"
   - type: textarea
     id: what_happened
@@ -65,17 +65,17 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Open CarLink
+        1. Open the app
         2. Plug in the iPhone
         3. ...
   - type: textarea
     id: log
     attributes:
       label: Connection log
-      # No `render:` on purpose: CarLink's Report on GitHub button prefills this field with its own
+      # No `render:` on purpose: the app's Report on GitHub button prefills this field with its own
       # ```text fence (app/.../diagnostics/GitHubIssueReport.kt), and `render` would stop people from
       # dragging the Share log file in here.
-      description: Reproduce the problem, then Settings › Diagnostics › **Share log**. Drag the file here (or paste it). **Report on GitHub** in CarLink fills in an excerpt; attach the full file too if you can. Addresses and passwords are hidden; look through it before posting.
+      description: Reproduce the problem, then Settings › Diagnostics › **Share log**. Drag the file here (or paste it). **Report on GitHub** in the app fills in an excerpt; attach the full file too if you can. Addresses and passwords are hidden; look through it before posting.
   - type: textarea
     id: screenshots
     attributes:

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="carlink_core_usb_always_hint">Dans le message USB, cochez « Toujours » pour CarLink : l’iPhone se connectera ensuite sans rien demander.</string>
+    <string name="carlink_core_usb_always_hint">Dans le message USB, cochez « Toujours » pour CarPlay : l’iPhone se connectera ensuite sans rien demander.</string>
     <string name="carlink_core_ipad_no_carplay">CarPlay ne marche pas avec un iPad ou un iPod. Branchez un iPhone.</string>
     <string name="carlink_core_wifi_direct_restarted">L’autoradio a redémarré pendant le Wi-Fi Direct. Si cela se répète, utilisez le Wi-Fi de la voiture.</string>
     <!-- Stands in for a phone's name while CarLink does not know it. On screens only. -->

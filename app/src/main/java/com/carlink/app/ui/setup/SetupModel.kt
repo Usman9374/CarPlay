@@ -266,6 +266,8 @@ data class SetupUi(
     val otherApps: List<String> = emptyList(),
     /** What this screen is in. */
     val deviceType: DeviceType = DeviceType.CAR,
+    /** The driver sits on the right: CarPlay and Android Auto put their controls there. */
+    val rightHandDrive: Boolean = com.carlink.core.settings.UnifiedSettingsStore.DEFAULT_RIGHT_HAND_DRIVE,
     /** The phone kind chosen on [SetupStep.PHONE]; UNKNOWN is "Not sure", null is not answered yet. */
     val phoneKind: PhoneKind? = null,
     /** The setup was opened from Home's "Finish setup" card: only the finish-up list. */
@@ -317,6 +319,7 @@ interface SetupActions {
     fun setLanguage(tag: String) {}
     fun chooseDevice(type: DeviceType) {}
     fun setCarBrand(brand: CarBrand) {}
+    fun setRightHandDrive(right: Boolean) {}
     fun choosePhone(kind: PhoneKind) {}
     fun setInterfaceSize(size: InterfaceSize) {}
     fun makeVisible() {}

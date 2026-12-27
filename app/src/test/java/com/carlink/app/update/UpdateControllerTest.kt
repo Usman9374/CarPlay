@@ -51,7 +51,7 @@ class UpdateControllerTest {
 
     private val http = object : UpdateHttp {
         override fun getText(url: String, accept: String?): HttpText =
-            HttpText(200, checksum ?: JavaSha256.sha256Hex(apkBytes.toByteArray()) + "  CarLink-1.1.0.apk")
+            HttpText(200, checksum ?: JavaSha256.sha256Hex(apkBytes.toByteArray()) + "  CarPlay-1.1.0.apk")
 
         override fun download(url: String, destination: File, isCancelled: () -> Boolean, onProgress: (Long, Long?) -> Unit) {
             if (downloadFails) throw IOException("connection reset")
@@ -600,7 +600,7 @@ class UpdateControllerTest {
     }
 
     @Test fun staleDownloadsAreRemovedAtStart() {
-        val stale = File(temp.root, "updates/CarLink-0.9.0.apk").apply { parentFile!!.mkdirs(); writeText("old") }
+        val stale = File(temp.root, "updates/CarPlay-0.9.0.apk").apply { parentFile!!.mkdirs(); writeText("old") }
         controller()
         assertFalse(stale.exists())
     }

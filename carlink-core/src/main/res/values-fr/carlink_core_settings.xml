@@ -22,7 +22,7 @@
     <string name="carlink_engine_cp_direct_output_detail">Soulage les autoradios lents. À essayer si CarPlay saccade, ou si vous avez le son avec un écran noir.</string>
     <string name="carlink_engine_cp_avc_sw">Décodage vidéo par logiciel</string>
     <string name="carlink_engine_cp_avc_sw_detail">Le processeur décode la vidéo à la place de la puce vidéo. À essayer si CarPlay reste noir. L’autoradio travaille plus et peut être plus lent.</string>
-    <string name="carlink_engine_cp_avc_sw_automatic">CarLink l’a activé tout seul, car la puce vidéo n’affichait rien. Désactivez-le pour réessayer.</string>
+    <string name="carlink_engine_cp_avc_sw_automatic">CarPlay l’a activé tout seul, car la puce vidéo n’affichait rien. Désactivez-le pour réessayer.</string>
     <string name="carlink_engine_cp_hevc_sw">Décodage HEVC par logiciel</string>
     <string name="carlink_engine_cp_hevc_sw_detail">Le processeur décode la vidéo HEVC à la place de la puce vidéo.</string>
     <string name="carlink_engine_cp_smooth">Vidéo plus fluide (en test)</string>
@@ -40,7 +40,7 @@
     <string name="carlink_engine_cp_clear_prompts">Voix du GPS plus claire en USB</string>
     <string name="carlink_engine_cp_clear_prompts_detail">L’iPhone envoie le guidage et les réponses de Siri en meilleure qualité qu’un appel. Désactivez si le GPS devient muet.</string>
     <string name="carlink_engine_cp_music_link_drop">Déconnecter la musique Bluetooth</string>
-    <string name="carlink_engine_cp_music_link_drop_detail">À utiliser si, en CarPlay sans fil, la musique se met en pause toute seule ou sort au mauvais endroit. CarLink déconnecte la musique Bluetooth entre cet écran et l’iPhone, puis la reconnecte. Certains autoradios ne savent pas le faire, ou restent déconnectés jusqu’à ce que vous les reconnectiez. Les appels restent connectés.</string>
+    <string name="carlink_engine_cp_music_link_drop_detail">À utiliser si, en CarPlay sans fil, la musique se met en pause toute seule ou sort au mauvais endroit. CarPlay déconnecte la musique Bluetooth entre cet écran et l’iPhone, puis la reconnecte. Certains autoradios ne savent pas le faire, ou restent déconnectés jusqu’à ce que vous les reconnectiez. Les appels restent connectés.</string>
     <string name="carlink_engine_cp_echo">Annulation d’écho des appels</string>
     <string name="carlink_engine_cp_echo_detail">Votre correspondant entend moins d’écho.</string>
     <string name="carlink_engine_cp_voice">Voix plus claire en appel</string>
@@ -104,7 +104,7 @@
     <string name="carlink_engine_aa_p2p_24">Wi-Fi Direct en 2,4 GHz seulement</string>
     <string name="carlink_engine_aa_p2p_24_detail">Pour les autoradios dont le Wi-Fi Direct en 5 GHz marche mal.</string>
     <string name="carlink_engine_aa_quick_reconnect">Reconnexion sans fil rapide</string>
-    <string name="carlink_engine_aa_quick_reconnect_detail">Si le Wi-Fi coupe, CarLink le propose de nouveau au téléphone par Bluetooth.</string>
+    <string name="carlink_engine_aa_quick_reconnect_detail">Si le Wi-Fi coupe, CarPlay le propose de nouveau au téléphone par Bluetooth.</string>
     <string name="carlink_engine_aa_fps_counter">Afficher le compteur d’images</string>
     <string name="carlink_engine_aa_fps_counter_detail">Affiche le nombre d’images par seconde d’Android Auto.</string>
     <string name="carlink_engine_aa_low_latency">Décodeur rapide</string>

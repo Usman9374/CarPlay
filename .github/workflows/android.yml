@@ -1,0 +1,116 @@
+# Tests every push, then builds the APKs. Download them from the run's page, under "Artifacts".
+#
+# The release APK is signed only when these repository secrets exist (docs/RELEASING.md); without them the
+# artifact is named "unsigned" and Android will not install it. No key or password is ever in this repository.
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+name: Android
+
+on:
+  push:
+    branches: [main, 'work/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: No keys, no clashing resources
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_no_keys.py
+      - run: python3 scripts/resource_collisions.py --check
+      - run: bash -n scripts/check-headunit.sh && bash -n scripts/build-release.sh
+
+  test:
+    name: Test (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: app, task: ':app:testDebugUnitTest' }
+          - { name: core, task: ':carlink-core:testDebugUnitTest' }
+          - { name: carplay engine, task: ':carplay-shared:testDebugUnitTest :carplay-common:testDebugUnitTest' }
+          - { name: android auto engine, task: ':androidauto:testGithubDebugUnitTest' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/android
+      - run: ./gradlew --no-daemon --console=plain --continue ${{ matrix.task }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-reports-${{ strategy.job-index }}
+          path: '**/build/reports/tests/'
+          retention-days: 7
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/android
+      - run: ./gradlew --no-daemon --console=plain :app:lintDebug :carlink-core:lintDebug
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lint-reports
+          path: '**/build/reports/lint-results*.html'
+          retention-days: 7
+
+  build:
+    name: Build APKs
+    needs: [checks, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/android
+      - name: Prepare the signing key, if the repository has one
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then
+            umask 077
+            printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.p12"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
+            echo "KIND=signed" >> "$GITHUB_ENV"
+          else
+            echo "KIND=unsigned" >> "$GITHUB_ENV"
+            echo "::notice::No signing secrets, so the release APK is unsigned and cannot be installed. See docs/RELEASING.md."
+          fi
+      - name: Build
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon --console=plain :app:assembleDebug :app:assembleRelease
+      - name: Name the APKs and check that none carries a key
+        run: |
+          VERSION=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
+          mkdir -p out/release out/debug
+          cp app/build/outputs/apk/release/*.apk "out/release/CarPlay-$VERSION-$KIND.apk"
+          cp app/build/outputs/apk/debug/*.apk "out/debug/CarPlay-$VERSION-debug.apk"
+          python3 scripts/check_no_keys.py out/*/*.apk
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/release.p12"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CarPlay-${{ env.VERSION }}-release-${{ env.KIND }}
+          path: out/release/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CarPlay-${{ env.VERSION }}-debug
+          path: out/debug/
+          if-no-files-found: error

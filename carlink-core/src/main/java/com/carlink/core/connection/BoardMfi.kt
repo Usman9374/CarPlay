@@ -3,6 +3,7 @@ package com.carlink.core.connection
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import com.carlink.core.detect.HeadUnitDetector
 import com.carlink.core.diagnostics.EventLog
 import com.carlink.core.settings.UnifiedSettingsStore
 import com.shilapi.xcertplay.AirPlayPersistence
@@ -45,6 +46,10 @@ object BoardMfi {
 
     /** By name: stock SELinux lets an app open a node it has access to, but not list /dev. */
     private val BUSES = (0..31).map { "/dev/i2c-$it" }
+
+    /** AC8257 boards have the chip on bus 6: asked first there, so the search ends before touching other buses. */
+    private val searchOrder: List<String> get() =
+        if (HeadUnitDetector.isAutochips) listOf(BoardMfiAccess.AUTOCHIPS_BUS) + (BUSES - BoardMfiAccess.AUTOCHIPS_BUS) else BUSES
 
     private val _search = MutableStateFlow<Search>(Search.NotDone)
     val search: StateFlow<Search> = _search.asStateFlow()
@@ -97,8 +102,11 @@ object BoardMfi {
     private fun searchFrom(app: Context, state: Search) {
         if (state == Search.Running || !_search.compareAndSet(state, Search.Running)) return
         Thread({
-            val result = runCatching { detect(LinuxI2cTransport::open) }
-                .onFailure { EventLog.add(TAG, "Board MFi chip search failed: $it") }.getOrDefault(Search.NotFound)
+            val look = { runCatching { detect(LinuxI2cTransport::open) }
+                .onFailure { EventLog.add(TAG, "Board MFi chip search failed: $it") }.getOrDefault(Search.NotFound) }
+            var result = look()
+            // The stereo restarted since the driver allowed the chip: the file has its own permissions again.
+            if (result !is Search.Found && !allowed(BoardMfiAccess.AUTOCHIPS_BUS) && BoardMfiAccess.again(app)) result = look()
             _search.value = keep(app, result)
             // A start blocked on the missing offline identity can use the chip now.
             if (_search.value is Search.Found) Handler(Looper.getMainLooper()).post { Connection.get(app).onSettingsChanged() }
@@ -117,7 +125,7 @@ object BoardMfi {
     /** The first bus CarLink may open that has the chip. Blocking. */
     internal fun <T> detect(open: (String) -> T): Search where T : I2cTransport, T : Closeable {
         var opened = false
-        for (path in BUSES) {
+        for (path in searchOrder) {
             val bus = try {
                 open(path)
             } catch (_: I2cTransportException) {
@@ -130,5 +138,23 @@ object BoardMfi {
     }
 
     /** Whether the file permissions let CarLink use any bus: most stereos have none, and need no switch. */
-    fun mayOpenABus(): Boolean = BUSES.any { File(it).run { canRead() && canWrite() } }
+    fun mayOpenABus(): Boolean = BUSES.any(::allowed)
+
+    /** The bus file exists and its permissions let this app use it. */
+    fun allowed(path: String): Boolean = File(path).run { canRead() && canWrite() }
+
+    /**
+     * The driver asks the stereo's own ADB to open the chip's bus to this app, then the chip is searched again.
+     * [done] gets the answer on the main thread.
+     */
+    fun requestAccess(context: Context, done: (BoardMfiAccess.Result) -> Unit) {
+        val app = context.applicationContext
+        Thread({
+            val result = BoardMfiAccess.ask(app)
+            Handler(Looper.getMainLooper()).post {
+                if (result == BoardMfiAccess.Result.GRANTED) searchFrom(app, _search.value)
+                done(result)
+            }
+        }, "carlink-board-mfi-access").apply { isDaemon = true }.start()
+    }
 }

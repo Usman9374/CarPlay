@@ -12,8 +12,8 @@ import java.io.File
 
 /** The app's one [UpdateController], wired to Android (network, PackageManager, PackageInstaller). */
 object Updates {
-    /** The release package; the debug build (`.hudtest`) never checks or installs. */
-    const val RELEASE_PACKAGE = "com.carlink.app"
+    /** The release package; the debug build (`.debug`) never checks or installs. */
+    const val RELEASE_PACKAGE = "io.github.usman9374.carplay"
     private const val TAG = "CarLink-Update"
 
     @Volatile private var instance: UpdateController? = null
@@ -33,7 +33,7 @@ object Updates {
 
     private fun create(app: Context): UpdateController {
         val current = AppVersion.parseVersionName(BuildConfig.VERSION_NAME) ?: AppVersion(0, 0, 0)
-        val http = UrlConnectionHttp("CarLink/${BuildConfig.VERSION_NAME} (Android)")
+        val http = UrlConnectionHttp("CarPlay/${BuildConfig.VERSION_NAME} (Android)")
         val supported = isSupported(app)
         val prefs = UiPreferences(app)
         Log.i(TAG, "updater: version $current, ${if (supported) "updates on" else "updates off (not the signed release build)"}")

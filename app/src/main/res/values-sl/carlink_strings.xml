@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="notification_channel_launch">Odpri CarLink</string>
+    <string name="notification_channel_launch">Odpri CarPlay</string>
     <!-- %1$s = the phone's name -->
     <string name="notification_phone_ready">%1$s je v bližini. Tapnite za povezavo.</string>
-    <string name="notification_open">Tapnite, da odprete CarLink.</string>
+    <string name="notification_open">Tapnite, da odprete CarPlay.</string>
     <!-- Android Auto engine's persistent notification channel, shown in system notification settings. -->
     <string name="carlink_notification_channel_android_auto">Povezava Android Auto</string>
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="carlink_core_usb_always_hint">V oknu USB za CarLink označite „Vedno“, da se iPhone poveže brez vprašanja.</string>
+    <string name="carlink_core_usb_always_hint">V oknu USB za CarPlay označite „Vedno“, da se iPhone poveže brez vprašanja.</string>
     <string name="carlink_core_ipad_no_carplay">iPadi in iPodi ne morejo poganjati CarPlaya. Priključite iPhone.</string>
     <string name="carlink_core_wifi_direct_restarted">Ta avtoradio se je med Wi-Fi Direct znova zagnal. Če se to ponavlja, raje uporabite dostopno točko avtomobila.</string>
     <!-- Stands in for a phone's name while CarLink does not know it. On screens only. -->

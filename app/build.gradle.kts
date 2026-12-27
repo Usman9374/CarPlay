@@ -146,8 +146,8 @@ android {
         targetSdk = 37
         // Releases: change versionName only. versionCode = major * 10000 + minor * 100 + patch
         // (1.0.0 → 10000, 1.2.3 → 10203), so minor and patch stay below 100. The in-app updater
-        // (update/AppVersion.kt) and scripts/release.sh rely on it; docs/RELEASING.md.
-        versionName = "1.1.1"
+        // (update/AppVersion.kt) and scripts/build-release.sh rely on it; docs/RELEASING.md.
+        versionName = "2.0.0"
         versionCode = carLinkVersionCode(versionName!!)
         buildConfigField("String", "LANGUAGES", "\"${carLinkLanguageTags.joinToString(",")}\"")
         buildConfigField("String", "DIPLAY_VERSION_NAME", "\"$diPlayVersionName\"")
@@ -190,7 +190,7 @@ android {
     val deviceAbis = listOf("arm64-v8a", "armeabi-v7a", "x86")
     val releaseEmulatorAbi = providers.gradleProperty("carlink.emulatorAbi").orNull == "true"
     val releaseAbis = if (releaseEmulatorAbi) deviceAbis + "x86_64" else deviceAbis
-    // `-Pcarlink.abiSplits=true` (dev.sh build-release, scripts/release.sh): one APK per ABI next to
+    // `-Pcarlink.abiSplits=true` (scripts/build-release.sh): one APK per ABI next to
     // the universal one, all with the same versionCode, so any of them updates any older CarLink.
     // The updater picks one by Build.SUPPORTED_ABIS (update/ReleaseInfo.kt); docs/RELEASING.md.
     splits {
@@ -204,7 +204,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = providers.gradleProperty("carlink.debugApplicationIdSuffix").get()
-            versionNameSuffix = "-hud-test"
+            versionNameSuffix = "-debug"
             ndk { abiFilters += deviceAbis + "x86_64" }
         }
         release {
@@ -215,7 +215,8 @@ android {
             optimization {
                 enable = true
             }
-            signingConfig = signingConfigs.getByName("release")
+            // Without a key the build still works and gives app-release-unsigned.apk (GitHub Actions without secrets).
+            signingConfig = signingConfigs.getByName("release").takeIf { providers.environmentVariable("ANDROID_KEYSTORE_PATH").isPresent }
         }
     }
 

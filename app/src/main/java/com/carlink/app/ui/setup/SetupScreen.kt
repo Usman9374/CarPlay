@@ -341,6 +341,7 @@ fun SetupScreen(vm: CarLinkViewModel, start: SetupStep, onExit: () -> Unit) {
         }
         override fun chooseDevice(type: DeviceType) { deviceType = type.name }
         override fun setCarBrand(brand: CarBrand) = vm.setCarBrand(brand)
+        override fun setRightHandDrive(right: Boolean) = vm.updateSettings { it.copy(rightHandDrive = right) }
         override fun choosePhone(kind: PhoneKind) {
             phoneKind = kind.name
             if (kind == PhoneKind.UNKNOWN) next()
@@ -411,6 +412,7 @@ fun SetupScreen(vm: CarLinkViewModel, start: SetupStep, onExit: () -> Unit) {
         cable = cable,
         wirelessUnavailable = wirelessUnavailable,
         interfaceSize = unified.sizeOf(home.link.engine ?: Engine.CARPLAY),
+        rightHandDrive = unified.rightHandDrive,
         sizeEngineOnly = sizeEngineOnly,
         otherApps = otherApps?.apps.orEmpty(),
         deviceType = device,
@@ -801,6 +803,14 @@ private fun DeviceControls(ui: SetupUi, actions: SetupActions) {
     val c = flowColors
     val dimens = CarLinkTokens.dimens
     FlowSegmented(DeviceType.entries.map { it to stringResource(it.label) }, ui.deviceType, actions::chooseDevice, Modifier.widthIn(max = 640.dp))
+    if (ui.deviceType != DeviceType.TWO_WHEELER) {
+        Column {
+            Eyebrow(stringResource(R.string.carlink_setup_side_label))
+            Spacer(Modifier.height(dimens.targetGap))
+            FlowSegmented(listOf(false to stringResource(R.string.carlink_settings_drive_left), true to stringResource(R.string.carlink_settings_drive_right)),
+                ui.rightHandDrive, actions::setRightHandDrive, Modifier.widthIn(max = 420.dp))
+        }
+    }
     if (ui.deviceType.hasBrand) {
         Column {
             Eyebrow(stringResource(R.string.carlink_setup_brand_label))

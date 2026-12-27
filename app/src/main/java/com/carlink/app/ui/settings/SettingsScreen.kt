@@ -118,6 +118,8 @@ fun SettingsScreen(vm: CarLinkViewModel, onBack: () -> Unit, navigate: (Route) -
     // a vendor projection app that takes the phone first is named with the way to turn it off.
     var rootAvailable by remember { mutableStateOf(false) }
     var i2cBusOpen by remember { mutableStateOf(false) }
+    var chipAccess by remember { mutableStateOf<com.carlink.core.connection.BoardMfiAccess.Result?>(null) }
+    var chipAccessRunning by remember { mutableStateOf(false) }
     val boardMfi by com.carlink.core.connection.BoardMfi.search.collectAsStateWithLifecycle()
     var otherApps by remember { mutableStateOf<com.carlink.app.diagnostics.CheckResult?>(null) }
     // Re-read on every resume too: the driver turns the other app off in Android's app info.
@@ -183,6 +185,10 @@ fun SettingsScreen(vm: CarLinkViewModel, onBack: () -> Unit, navigate: (Route) -
             override fun setAutoConnectBluetooth(on: Boolean) = vm.setAutoConnectBluetooth(on)
             override fun setAutoConnectUsb(on: Boolean) = vm.setAutoConnectUsb(on)
             override fun setStartOnBoot(on: Boolean) = vm.setStartOnBoot(on)
+            override fun requestChipAccess() {
+                chipAccessRunning = true
+                com.carlink.core.connection.BoardMfi.requestAccess(context) { chipAccess = it; chipAccessRunning = false }
+            }
             override fun setFloatingSwitcher(on: Boolean) = vm.setFloatingSwitcher(on)
             override fun setWirelessOnExternalBluetooth(on: Boolean) = vm.setWirelessOnExternalBluetooth(on)
             override fun setUseStereoBluetooth(on: Boolean) = vm.setUseStereoBluetooth(on)
@@ -263,6 +269,9 @@ fun SettingsScreen(vm: CarLinkViewModel, onBack: () -> Unit, navigate: (Route) -
         rootAvailable = rootAvailable,
         i2cBusOpen = i2cBusOpen,
         boardMfi = boardMfi,
+        autochips = com.carlink.core.detect.HeadUnitDetector.isAutochips,
+        chipAccess = chipAccess,
+        chipAccessRunning = chipAccessRunning,
         // zLink has its own switch (ConnectionPrefs.pauseZLink); the app-info row is for the others.
         otherProjectionApps = otherApps?.takeIf { it.fix is CheckFix.OpenAppDetails }?.apps.orEmpty(),
     )

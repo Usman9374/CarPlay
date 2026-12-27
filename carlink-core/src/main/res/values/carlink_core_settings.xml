@@ -22,7 +22,7 @@
     <string name="carlink_engine_cp_direct_output_detail">Lighter on slow head units. Try it if CarPlay lags, or plays sound with a black screen.</string>
     <string name="carlink_engine_cp_avc_sw">Software video decoder</string>
     <string name="carlink_engine_cp_avc_sw_detail">Decode CarPlay’s main screen on the processor instead of the video chip. Try it if CarPlay stays black. It works the head unit harder and can be slower.</string>
-    <string name="carlink_engine_cp_avc_sw_automatic">CarLink switched this on by itself, because the video chip showed no picture. Switch it off to try the video chip again.</string>
+    <string name="carlink_engine_cp_avc_sw_automatic">The app switched this on by itself, because the video chip showed no picture. Switch it off to try the video chip again.</string>
     <string name="carlink_engine_cp_hevc_sw">Software HEVC decoder</string>
     <string name="carlink_engine_cp_hevc_sw_detail">Decode HEVC on the processor instead of the video chip.</string>
     <string name="carlink_engine_cp_smooth">Smooth video (experimental)</string>
@@ -39,8 +39,10 @@
     <string name="carlink_engine_cp_buffered_music_detail">Lets the iPhone send music ahead for steadier playback.</string>
     <string name="carlink_engine_cp_clear_prompts">Clear navigation voice over USB</string>
     <string name="carlink_engine_cp_clear_prompts_detail">Asks the iPhone for directions and Siri’s replies above phone quality (8 kHz). Turn it off if directions go silent.</string>
+    <string name="carlink_engine_cp_call_link_drop">Keep calls in CarPlay</string>
+    <string name="carlink_engine_cp_call_link_drop_detail">Disconnects the stereo’s own Bluetooth calls from the iPhone while CarPlay runs, and connects them again afterwards. Without this, a call can go to the stereo’s Bluetooth and you have to pick CarPlay again. Some stereos can’t do this.</string>
     <string name="carlink_engine_cp_music_link_drop">Disconnect Bluetooth music</string>
-    <string name="carlink_engine_cp_music_link_drop_detail">For wireless CarPlay whose music pauses by itself or plays in the wrong place. CarLink disconnects this screen’s Bluetooth music from the iPhone and connects it again afterwards. Some stereos can’t do this, or stay disconnected until you connect them again. Calls stay connected.</string>
+    <string name="carlink_engine_cp_music_link_drop_detail">For wireless CarPlay whose music pauses by itself or plays in the wrong place. The app disconnects this screen’s Bluetooth music from the iPhone and connects it again afterwards. Some stereos can’t do this, or stay disconnected until you connect them again. Calls stay connected.</string>
     <string name="carlink_engine_cp_echo">Call echo cancellation</string>
     <string name="carlink_engine_cp_echo_detail">Reduce the echo the other person hears on calls.</string>
     <string name="carlink_engine_cp_voice">Clearer call voices</string>

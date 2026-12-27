@@ -283,6 +283,8 @@ object Checks {
     }
 
     private val COMPETING_PACKAGES = setOf("com.zjinnova.zlink", "com.syu.carlink",
+        // The original CarLink, installed next to this app: both answer the same iPhone.
+        "com.carlink.app",
         // AC8227L (Jancar) firmware's own Android Auto and CarPlay; not Google's phone app, projection.gearhead.
         "com.google.android.projection.sink", "com.autochips.carplayapp")
     // The last two are screen-mirroring receivers (LeBo/HappyCast and the like): they hold the Wi-Fi Direct group wireless needs.

@@ -10,7 +10,7 @@
     <string name="carlink_home_eyebrow_problem">Potrebna je pozornost</string>
 
     <string name="carlink_home_permission_title">Še eno hitro dovoljenje</string>
-    <string name="carlink_home_permission_body">CarLink potrebuje dostop do naprav v bližini in lokacije, da najde vaš telefon in zažene CarPlay ali Android Auto.</string>
+    <string name="carlink_home_permission_body">CarPlay potrebuje dostop do naprav v bližini in lokacije, da najde vaš telefon in zažene CarPlay ali Android Auto.</string>
     <string name="carlink_home_permission_action">Dovoli</string>
 
     <string name="carlink_home_bt_off_title">Bluetooth je izklopljen</string>
@@ -52,17 +52,17 @@
     <string name="carlink_home_try_again">Poskusi znova</string>
     <string name="carlink_home_diagnostics">Diagnostika</string>
     <string name="carlink_home_error_auth_title">CarPlay se ne more prijaviti</string>
-    <string name="carlink_home_error_auth_body">Tej različici CarLinka manjkajo datoteke, ki jih CarPlay potrebuje, zato se noben iPhone ne more povezati. Podrobnosti so v Diagnostiki.</string>
+    <string name="carlink_home_error_auth_body">Tej različici CarPlaya manjkajo datoteke, ki jih CarPlay potrebuje, zato se noben iPhone ne more povezati. Podrobnosti so v Diagnostiki.</string>
     <string name="carlink_home_error_iphone_title">Najprej seznanite iPhone</string>
     <string name="carlink_home_error_iphone_body">Enkrat ga seznanite prek Bluetootha ali poskusite s kablom USB: ta ne potrebuje seznanjanja.</string>
     <string name="carlink_home_error_hotspot_details_title">Dodajte dostopno točko avtomobila</string>
     <string name="carlink_home_error_hotspot_details_body">Telefon enkrat potrebuje njeno ime in geslo. Potem se poveže sam.</string>
     <string name="carlink_home_error_hotspot_off_title">Dostopna točka avtomobila je izklopljena</string>
-    <string name="carlink_home_error_hotspot_off_body">Vklopite jo tukaj. CarLink poskusi znova, ko se vrnete.</string>
+    <string name="carlink_home_error_hotspot_off_body">Vklopite jo tukaj. CarPlay poskusi znova, ko se vrnete.</string>
     <string name="carlink_home_error_hotspot_off_body_direct_crashes">Ta avtoradio se ob uporabi Wi-Fi Direct znova zažene, zato brezžična povezava potrebuje njegovo dostopno točko.</string>
     <string name="carlink_home_error_hotspot_off_body_no_direct">Ta zaslon nima Wi-Fi Direct, zato brezžična povezava potrebuje njegovo dostopno točko.</string>
     <string name="carlink_home_error_wifi_details_title">Dodajte geslo za Wi-Fi</string>
-    <string name="carlink_home_error_wifi_details_body">Telefon ga dobi od CarLinka in se nato poveže sam.</string>
+    <string name="carlink_home_error_wifi_details_body">Telefon ga dobi od CarPlaya in se nato poveže sam.</string>
     <string name="carlink_home_error_wifi_not_joined_title">Ta zaslon ni v vašem omrežju Wi-Fi</string>
     <string name="carlink_home_error_wifi_not_joined_body">Za Isti Wi-Fi morata biti ta zaslon in telefon v istem omrežju.</string>
     <string name="carlink_home_error_engine_title">Povezava ni uspela</string>
@@ -80,7 +80,7 @@
     <string name="carlink_home_bt_chip_on">Vklopljen</string>
     <!-- "Forget": remove the phone from CarLink. %1$s = its name -->
     <string name="carlink_home_forget_title">Želite pozabiti %1$s?</string>
-    <string name="carlink_home_forget_body">CarLink ga odstrani iz seznanjenih naprav v Bluetoothu tega zaslona in pozabi, kako se je povezal. Če Android tega ne dovoli, se odprejo nastavitve Bluetootha, kjer ga odstranite sami. Pri avtoradiu z ločenim modulom Bluetooth ga odstranite tudi v nastavitvah Bluetootha avtoradia.</string>
+    <string name="carlink_home_forget_body">CarPlay ga odstrani iz seznanjenih naprav v Bluetoothu tega zaslona in pozabi, kako se je povezal. Če Android tega ne dovoli, se odprejo nastavitve Bluetootha, kjer ga odstranite sami. Pri avtoradiu z ločenim modulom Bluetooth ga odstranite tudi v nastavitvah Bluetootha avtoradia.</string>
     <!-- Button: remove the phone from CarLink. -->
     <string name="carlink_home_forget_action">Pozabi</string>
     <string name="carlink_home_add_phone">Dodaj nov telefon</string>
@@ -95,7 +95,7 @@
     <string name="carlink_choose_bt_android">Bluetooth tega zaslona</string>
     <string name="carlink_choose_bt_android_body">Androidov Bluetooth; telefone seznanite v nastavitvah Androida</string>
     <string name="carlink_home_bt_chip_module">Modul</string>
-    <string name="carlink_home_ready_module_body">Bluetooth tega avtoradia je ločen modul. Telefon seznanite v nastavitvah Bluetootha ali v aplikaciji za telefon avtoradia; po prvi povezavi ga CarLink prikaže tukaj.</string>
+    <string name="carlink_home_ready_module_body">Bluetooth tega avtoradia je ločen modul. Telefon seznanite v nastavitvah Bluetootha ali v aplikaciji za telefon avtoradia; po prvi povezavi ga CarPlay prikaže tukaj.</string>
     <string name="carlink_home_bt_chip_off">Izklopljen</string>
     <string name="carlink_home_bt_no_permission">Ni dostopa</string>
     <string name="carlink_home_bt_chip_unsupported">Ni na voljo</string>
@@ -123,7 +123,7 @@
     <string name="carlink_home_phones_title">Telefoni</string>
     <string name="carlink_home_phones_hint">Za povezavo tapnite telefon.</string>
     <string name="carlink_home_kind_title">Kakšen telefon je to?</string>
-    <string name="carlink_home_kind_body">CarLink za iPhone uporablja CarPlay, za telefon Android pa Android Auto.</string>
+    <string name="carlink_home_kind_body">CarPlay za iPhone uporablja CarPlay, za telefon Android pa Android Auto.</string>
     <!-- The phone never answered and looks like the other kind; the button next to it is carlink_home_use_engine. -->
     <string name="carlink_home_error_is_android_title">To je videti kot telefon Android</string>
     <string name="carlink_home_error_is_android_body">CarPlay deluje samo z iPhonom. Za ta telefon uporabite Android Auto.</string>
@@ -153,7 +153,7 @@
     <!-- %1$s = the Wi-Fi network's name -->
     <string name="carlink_home_same_wifi_title">Geslo za %1$s</string>
     <string name="carlink_home_wifi_dialog_title">Dodajte svoj Wi-Fi</string>
-    <string name="carlink_home_wifi_dialog_body">CarLink ga shrani na tem zaslonu in se znova poveže.</string>
+    <string name="carlink_home_wifi_dialog_body">CarPlay ga shrani na tem zaslonu in se znova poveže.</string>
     <string name="carlink_home_same_wifi_password">Geslo za Wi-Fi</string>
     <string name="carlink_home_same_wifi_save">Shrani</string>
     <string name="carlink_home_same_wifi_enter">Dodaj geslo</string>
@@ -186,7 +186,7 @@
     <!-- Home's notice box, until the driver closes it (ui/home/HomeMessages). -->
     <string name="carlink_message_direct_video">Neposredni video izhod je zdaj vklopljen. Spremenite ga v Nastavitve › Zaslon › Ločljivost, hitrost sličic in video.</string>
     <string name="carlink_message_bluetooth_again">Android Auto se ni zagnal. Na telefonu izklopite in znova vklopite Bluetooth.</string>
-    <string name="carlink_message_hotspot_unreadable">CarLink ne more prebrati dostopne točke tega avtoradia. Njeno ime in geslo vnesite v Nastavitve › Povezava.</string>
+    <string name="carlink_message_hotspot_unreadable">CarPlay ne more prebrati dostopne točke tega avtoradia. Njeno ime in geslo vnesite v Nastavitve › Povezava.</string>
     <string name="carlink_message_close">Zapri to sporočilo</string>
     <string name="carlink_home_error_wifi_off_title">Wi-Fi je izklopljen</string>
     <string name="carlink_home_error_wifi_off_body">Slika potuje prek omrežja Wi-Fi. Ta zaslon ni treba, da je povezan z nobenim omrežjem.</string>
@@ -197,8 +197,8 @@
     <string name="carlink_home_error_camera_privacy_title">Dostop do kamere je izklopljen</string>
     <string name="carlink_home_error_camera_privacy_body">Dokler je izklopljen, Android blokira ta telefon na USB. Vklopite ga in telefon znova priključite.</string>
     <string name="carlink_home_error_permissions_title">Potrebna so dovoljenja</string>
-    <string name="carlink_home_error_permissions_body">CarLink za povezavo s telefonom potrebuje dovoljenji Naprave v bližini in Lokacija.</string>
-    <string name="carlink_home_error_overlay_title">Dovolite, da se CarLink odpre čez druge aplikacije</string>
+    <string name="carlink_home_error_permissions_body">CarPlay za povezavo s telefonom potrebuje dovoljenji Naprave v bližini in Lokacija.</string>
+    <string name="carlink_home_error_overlay_title">Dovolite, da se CarPlay odpre čez druge aplikacije</string>
     <string name="carlink_home_error_overlay_body">Tako se CarPlay ali Android Auto prikaže takoj, ko se telefon poveže.</string>
     <!-- Home, after setup: the floating switcher is on but "Display over other apps" is not allowed (ui/home/OverlayAsk). -->
     <string name="carlink_home_overlay_ask_title">Plavajoči preklopnik se ne more prikazati</string>
@@ -219,7 +219,7 @@
     <!-- Something else on this screen holds Wi-Fi Direct: another app, or a CarLink installed before. -->
     <string name="carlink_home_error_direct_taken_title">Druga povezava Wi-Fi Direct je še odprta</string>
     <string name="carlink_home_error_direct_taken_body">Zaprite jo, da se povežete. Če to ne pomaga, znova zaženite avtoradio.</string>
-    <string name="carlink_home_error_car_wifi_body">Tukaj izklopite in znova vklopite Wi-Fi. CarLink poskusi znova, ko se vrnete.</string>
+    <string name="carlink_home_error_car_wifi_body">Tukaj izklopite in znova vklopite Wi-Fi. CarPlay poskusi znova, ko se vrnete.</string>
     <string name="carlink_home_error_mfi_chip_title">Čip MFi te naprave se ne odziva</string>
     <string name="carlink_home_error_mfi_chip_body">Z vašim iPhonom je vse v redu. Znova zaženite to napravo ali izklopite „Uporabi čip MFi te naprave“ v Nastavitve › Povezava › Napredno.</string>
     <string name="carlink_home_error_auth_failed_title">CarPlay se ni mogel prijaviti</string>
@@ -280,7 +280,7 @@
     <string name="carlink_home_direct_restarted_use_hotspot">Uporabi dostopno točko avtomobila</string>
     <string name="carlink_home_direct_restarted_later">Ne zdaj</string>
     <string name="carlink_home_cable_title">Povežite se s kablom USB</string>
-    <string name="carlink_home_cable_body">1. Telefon priključite v vrata USB avtoradia s kablom, ki prenaša podatke (ne s kablom samo za polnjenje).\n2. iPhone: CarPlay se zažene sam. Telefon Android: odklenite ga in dovolite Android Auto, če vpraša.\n3. Če ta zaslon vpraša, katero aplikacijo naj uporabi, izberite CarLink in označite „Vedno“, da ne bo več spraševal.</string>
+    <string name="carlink_home_cable_body">1. Telefon priključite v vrata USB avtoradia s kablom, ki prenaša podatke (ne s kablom samo za polnjenje).\n2. iPhone: CarPlay se zažene sam. Telefon Android: odklenite ga in dovolite Android Auto, če vpraša.\n3. Če ta zaslon vpraša, katero aplikacijo naj uporabi, izberite CarPlay in označite „Vedno“, da ne bo več spraševal.</string>
     <string name="carlink_home_cable_ok">Razumem</string>
     <string name="carlink_home_error_usb_title">Povezava USB ni uspela</string>
     <!-- Wired CarPlay that started and then lost the cable link: the port may be too weak for normal charging (#97). -->
@@ -346,14 +346,14 @@
     <string name="carlink_home_open_aa_settings">Odpri nastavitve Android Auto</string>
     <string name="carlink_home_error_hu_server_title">Zaženite strežnik za avtoradio v Android Auto</string>
     <string name="carlink_home_error_hu_server_stuck_title">Znova zaženite strežnik za avtoradio v Android Auto</string>
-    <string name="carlink_home_error_hu_server_stuck_body">Obtičal je pri prejšnji povezavi. CarLink poskusi znova, ko se vrnete.</string>
-    <string name="carlink_home_error_hu_server_body">Android Auto ga potrebuje za delovanje na tem zaslonu. CarLink poskusi znova, ko se vrnete.</string>
+    <string name="carlink_home_error_hu_server_stuck_body">Obtičal je pri prejšnji povezavi. CarPlay poskusi znova, ko se vrnete.</string>
+    <string name="carlink_home_error_hu_server_body">Android Auto ga potrebuje za delovanje na tem zaslonu. CarPlay poskusi znova, ko se vrnete.</string>
     <!-- A failure's timeline: the step it stopped on is red. -->
     <!-- Forget and re-pair (Home's failure card, Settings › Connection). -->
     <string name="carlink_repair_action">Pozabi in znova seznani</string>
     <!-- %1$s = the phone's name -->
     <string name="carlink_repair_title">Želite pozabiti %1$s in ga znova seznaniti?</string>
-    <string name="carlink_repair_body">CarLink pozabi ta telefon: njegovo seznanitev Bluetooth, povezavo, ki je nazadnje delovala, in zgodovino povezav. Nato se odprejo nastavitve Bluetootha: tam telefon znova seznanite. Tudi na telefonu ta avto pozabite na seznamu Bluetooth.</string>
+    <string name="carlink_repair_body">CarPlay pozabi ta telefon: njegovo seznanitev Bluetooth, povezavo, ki je nazadnje delovala, in zgodovino povezav. Nato se odprejo nastavitve Bluetootha: tam telefon znova seznanite. Tudi na telefonu ta avto pozabite na seznamu Bluetooth.</string>
     <string name="carlink_repair_confirm">Pozabi in znova seznani</string>
     <string name="carlink_repair_settings_detail">Ko se brezžična povezava kar naprej zatika: začnite znova z enim telefonom</string>
 
@@ -447,12 +447,12 @@
     <string name="carlink_home_fix_car_link">Odpri stran aplikacije Car Link</string>
     <string name="carlink_home_fix_steps">Pokaži korake</string>
     <!-- "App page": Android's App info screen for CarLink. -->
-    <string name="carlink_home_fix_app_page">Odpri stran aplikacije CarLink</string>
+    <string name="carlink_home_fix_app_page">Odpri stran aplikacije CarPlay</string>
     <!-- Under "Open CarLink's app page": when Android shows no question for the permission. -->
     <string name="carlink_home_fix_app_page_sub">Če Android ne vpraša</string>
     <!-- The names in it (Version, Start head unit server, ⋮) are Android Auto's own: write them as Android Auto shows them in your language. Same below. -->
-    <string name="carlink_home_server_steps">1. Tapnite Odpri nastavitve Android Auto.\n2. Pomaknite se do Različica in jo tapnite 10-krat, nato dovolite nastavitve za razvijalce.\n3. Zgoraj desno odprite meni ⋮ in tapnite Zaženi strežnik za avtoradio.\n4. Vrnite se sem: CarLink sam poskusi znova.</string>
-    <string name="carlink_home_server_steps_stuck">1. Tapnite Odpri nastavitve Android Auto.\n2. V meniju ⋮ tapnite Ustavi strežnik za avtoradio, nato Zaženi strežnik za avtoradio.\n3. Vrnite se sem: CarLink sam poskusi znova.</string>
+    <string name="carlink_home_server_steps">1. Tapnite Odpri nastavitve Android Auto.\n2. Pomaknite se do Različica in jo tapnite 10-krat, nato dovolite nastavitve za razvijalce.\n3. Zgoraj desno odprite meni ⋮ in tapnite Zaženi strežnik za avtoradio.\n4. Vrnite se sem: CarPlay sam poskusi znova.</string>
+    <string name="carlink_home_server_steps_stuck">1. Tapnite Odpri nastavitve Android Auto.\n2. V meniju ⋮ tapnite Ustavi strežnik za avtoradio, nato Zaženi strežnik za avtoradio.\n3. Vrnite se sem: CarPlay sam poskusi znova.</string>
     <!-- Under the cable's steps, where wireless is not possible on this stereo. -->
     <string name="carlink_home_cable_why">Za brezžično povezavo mora telefon komunicirati z Bluetoothom tega zaslona. Na tem avtoradiu je to ločen modul, ki ga aplikacije ne morejo uporabljati.</string>
     <string name="carlink_home_fix_charging">Izberi manj polnjenja</string>

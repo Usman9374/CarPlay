@@ -1,0 +1,18 @@
+name: Android build tools
+description: JDK, SDK packages, NDKs and the Gradle cache this project builds with (docs/BUILDING.md)
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '25'
+    - uses: gradle/actions/setup-gradle@v4
+    - shell: bash
+      run: |
+        # The runner's own SDK, plus what it may lack. Its preset ANDROID_SDK_ROOT must agree with ANDROID_HOME.
+        SDKMANAGER=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+        (yes || true) | "$SDKMANAGER" --licenses > /dev/null || true
+        "$SDKMANAGER" --install "platforms;android-36" "platforms;android-37.1" "build-tools;35.0.0" "build-tools;36.0.0" \
+          "cmake;3.22.1" "ndk;28.2.13676358" "ndk;29.0.14206865" > /dev/null
+        echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"

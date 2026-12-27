@@ -4,9 +4,9 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 
-/** Where CarLink's releases are published (built locally and uploaded; docs/RELEASING.md). */
+/** Where this app's releases are published (docs/RELEASING.md). */
 object ReleaseRepo {
-    const val OWNER_REPO = "F-e-n-y-x/CarLink"
+    const val OWNER_REPO = "Usman9374/CarPlay"
     const val LATEST_URL = "https://api.github.com/repos/$OWNER_REPO/releases/latest"
     /** The newest releases, pre-releases included (drafts are visible only when signed in): the Beta channel. */
     const val LIST_URL = "https://api.github.com/repos/$OWNER_REPO/releases?per_page=20"
@@ -15,7 +15,7 @@ object ReleaseRepo {
 
     /** The universal APK (every ABI; the only name 1.0.x copies know), or the one for [abi]. */
     fun apkName(version: AppVersion, abi: String? = null) =
-        if (abi == null) "CarLink-$version.apk" else "CarLink-$version-$abi.apk"
+        if (abi == null) "CarPlay-$version.apk" else "CarPlay-$version-$abi.apk"
     fun checksumName(version: AppVersion, abi: String? = null) = "${apkName(version, abi)}.sha256"
 }
 
@@ -46,12 +46,12 @@ sealed interface ParsedRelease {
 /**
  * Parses `GET /repos/{owner}/{repo}/releases/latest`. That endpoint already skips drafts and
  * pre-releases; they are rejected here as well. A release is usable only when its tag is
- * `vX.Y.Z` and it has the asset `CarLink-X.Y.Z.apk`, served from this repository's release
+ * `vX.Y.Z` and it has the asset `CarPlay-X.Y.Z.apk`, served from this repository's release
  * downloads, with a checksum: GitHub's own `digest` of the asset, else the asset
- * `CarLink-X.Y.Z.apk.sha256` (the only one copies up to 1.1.0 read).
+ * `CarPlay-X.Y.Z.apk.sha256` (the only one copies up to 1.1.0 read).
  *
  * [abis] is the device's `Build.SUPPORTED_ABIS`, preferred first: when the primary ABI has an
- * APK (`CarLink-X.Y.Z-<abi>.apk`) with a checksum of its own, it is taken instead of the
+ * APK (`CarPlay-X.Y.Z-<abi>.apk`) with a checksum of its own, it is taken instead of the
  * universal one (smaller download); releases up to 1.0.18 have only the universal one.
  */
 object ReleaseParser {
@@ -101,7 +101,7 @@ object ReleaseParser {
         return ParsedRelease.Usable(ReleaseInfo(
             tag = tag.trim(),
             version = version,
-            title = release.optString("name").takeIf { it.isNotBlank() && it != "null" } ?: "CarLink $version",
+            title = release.optString("name").takeIf { it.isNotBlank() && it != "null" } ?: "CarPlay $version",
             notes = release.optString("body").takeIf { it != "null" }.orEmpty(),
             apkUrl = apk.url,
             apkSize = apk.size.coerceAtLeast(0L),
@@ -118,7 +118,7 @@ object ReleaseParser {
 
     /**
      * The hex SHA-256 from a `.sha256` file: the bare digest, or `sha256sum` output
-     * (`<digest>  CarLink-X.Y.Z.apk`). Null when the file holds anything else.
+     * (`<digest>  CarPlay-X.Y.Z.apk`). Null when the file holds anything else.
      */
     fun parseChecksum(text: String): String? =
         text.trim().split(Regex("\\s+")).firstOrNull()?.lowercase()?.takeIf { it.matches(HEX_SHA256) }

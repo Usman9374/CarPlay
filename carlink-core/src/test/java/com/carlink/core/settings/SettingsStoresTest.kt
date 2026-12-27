@@ -54,14 +54,26 @@ class SettingsStoresTest {
         assertEquals(settings, UnifiedSettingsStore(app).load())
     }
 
-    /** First launch: the screen loaded its copy (left) before the stereo reported right; saving that copy is no choice. */
+    /** This app is for right-hand-drive cars; the driver's own choice is kept across restarts either way. */
+    @Test fun rightHandDriveIsTheDefaultAndTheDriversChoiceLasts() {
+        assertTrue(UnifiedSettingsStore(app).load().rightHandDrive)
+        for (right in listOf(false, true)) {
+            UnifiedSettingsStore(app).let { it.save(it.load().copy(rightHandDrive = right)) }
+            // A new instance reads what the old one wrote, and another setting's save doesn't undo it.
+            UnifiedSettingsStore(app).let { it.save(it.load().copy(resumeMusic = right)) }
+            assertEquals(right, UnifiedSettingsStore(app).load().rightHandDrive)
+        }
+    }
+
+    /** First launch: the screen loaded its copy before the stereo reported its side; saving that copy is no choice. */
     @Test fun aCopyLoadedBeforeTheStereoReportedItsSideDoesNotChooseASide() {
         val store = UnifiedSettingsStore(app)
         val shown = store.load()
-        assertFalse(shown.rightHandDrive)
-        store.saveStereoDriveSide(true)
+        assertTrue(shown.rightHandDrive)
+        store.saveStereoDriveSide(false)
         store.save(shown.copy(showAdvanced = true), shown = shown)
-        assertTrue("the stereo's right side still applies", store.load().rightHandDrive)
+        assertFalse("the stereo's left side still applies", store.load().rightHandDrive)
+        store.saveStereoDriveSide(true)
         // The driver picking left from what was shown is a choice, and outlasts the stereo's report.
         val now = store.load()
         store.save(now.copy(rightHandDrive = false), shown = now)
@@ -198,7 +210,7 @@ class SettingsStoresTest {
         val prefs = CarLinkPreferences(app)
         assertTrue(prefs.autoConnectUsb)
         assertTrue(prefs.autoConnectBluetooth)
-        assertFalse(prefs.startOnBoot)
+        assertTrue("opens with the car without a trip to Settings", prefs.startOnBoot)
         assertFalse(prefs.autoConnectPaused)
     }
 
@@ -206,13 +218,13 @@ class SettingsStoresTest {
         CarLinkPreferences(app).apply {
             autoConnectUsb = false
             autoConnectBluetooth = false
-            startOnBoot = true
+            startOnBoot = false
             autoConnectPaused = true
         }
         CarLinkPreferences(app).apply {
             assertFalse(autoConnectUsb)
             assertFalse(autoConnectBluetooth)
-            assertTrue(startOnBoot)
+            assertFalse(startOnBoot)
             assertTrue(autoConnectPaused)
         }
     }

@@ -1,10 +1,27 @@
 # Changelog
 
-CarLink's releases, newest first. Versions follow `major.minor.patch`; each one is a release on
-[GitHub](https://github.com/F-e-n-y-x/CarLink/releases) with its APK. The text under each version
+This app's releases, newest first. Versions follow `major.minor.patch`; each one is a release on
+[GitHub](https://github.com/Usman9374/CarPlay/releases) with its APK. The text under each version
 is what the in-app update popup shows.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-27
+
+The first version of this app, based on CarLink 1.1.1. Everything below is new compared with that version.
+None of it has been tried in a car yet: see [docs/TESTING.md](docs/TESTING.md).
+
+- **Right-hand drive** is the default for CarPlay and Android Auto. Setup asks for the driving side, and Settings › Car changes it.
+- **Opens with the car:** "Start when the car turns on" is on by default, and also works on Autochips stereos, which sleep instead of
+  switching off and whose wake message Android hides from ordinary apps.
+- **Connects by itself after every start.** On Autochips stereos a start soon after the last drive was held back for up to a minute.
+- **Calls stay in CarPlay:** new switch "Keep calls in CarPlay" (Settings › Sound › Show advanced), on by default on Autochips stereos. It
+  disconnects the stereo's own Bluetooth calls from the iPhone while CarPlay runs and connects them again afterwards.
+- **Signs in with the stereo's own Apple chip.** Settings › Connection › Apple chip shows whether it is found and can ask the stereo for access.
+  The app contains no CarPlay keys, so a stereo without a reachable chip can't run CarPlay with it.
+- A Bluetooth link the app disconnected is connected again at the next start, also when the app was closed in the middle of a drive.
+- The old CarLink is named as a competing app when both are installed.
+- New name, icon and package (`io.github.usman9374.carplay`), so it installs next to CarLink. Updates come from this project.
+
+# CarLink's changelog
 
 ## [1.1.1] - 2026-12-27
 

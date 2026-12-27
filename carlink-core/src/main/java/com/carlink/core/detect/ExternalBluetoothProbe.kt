@@ -195,7 +195,7 @@ object ExternalBluetoothProbe {
      * the Bluetooth service CarLink needs, as read from the firmware (github.com/ndoo/navifly-od9); not tried with a phone.
      */
     val KNOWN_PACKAGES = listOf("com.syu.carlink", "com.zjinnova.zlink", "com.heytap.opluscarlink",
-        "com.google.android.projection.sink", "com.autochips.carplayapp")
+        "com.google.android.projection.sink", "com.autochips.carplayapp", "com.carlink.app")
 
     /** Package-name fragments of vendor projection and module apps (ZLink/zjinnova, FYT, others). */
     val PACKAGE_PATTERNS = listOf(
@@ -306,7 +306,7 @@ object ExternalBluetoothProbe {
     fun relevantPackages(installed: List<InstalledApp>, own: Set<String>): List<InstalledApp> = installed
         .filter { app ->
             val name = app.packageName.lowercase(Locale.ROOT)
-            app.packageName !in own && !name.startsWith("com.carlink.app") &&
+            app.packageName !in own &&
                 (app.packageName in KNOWN_PACKAGES || PACKAGE_PATTERNS.any { it in name })
         }
         .distinctBy { it.packageName }

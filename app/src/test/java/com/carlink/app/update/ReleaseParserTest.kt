@@ -26,8 +26,8 @@ class ReleaseParserTest {
         assertEquals("v1.1.0", release.tag)
         assertEquals(AppVersion(1, 1, 0), release.version)
         assertEquals("CarLink 1.1.0", release.title)
-        assertEquals("https://github.com/F-e-n-y-x/CarLink/releases/download/v1.1.0/CarLink-1.1.0.apk", release.apkUrl)
-        assertEquals("https://github.com/F-e-n-y-x/CarLink/releases/download/v1.1.0/CarLink-1.1.0.apk.sha256", release.checksumUrl)
+        assertEquals("https://github.com/Usman9374/CarPlay/releases/download/v1.1.0/CarPlay-1.1.0.apk", release.apkUrl)
+        assertEquals("https://github.com/Usman9374/CarPlay/releases/download/v1.1.0/CarPlay-1.1.0.apk.sha256", release.checksumUrl)
         assertEquals(48_234_567L, release.apkSize)
         assertTrue(release.notes.contains("Faster"))
     }
@@ -53,9 +53,9 @@ class ReleaseParserTest {
     /** release_ok.json (universal pair) plus per-ABI assets: [apks] with a checksum, [apkOnly] without one. */
     private fun withAbiAssets(apks: List<String>, apkOnly: List<String> = emptyList(), base: String = fixture("release_ok.json")): String {
         fun asset(name: String, size: Long) =
-            """{"name": "$name", "size": $size, "browser_download_url": "https://github.com/F-e-n-y-x/CarLink/releases/download/v1.1.0/$name"}"""
-        val extra = (apks + apkOnly).map { asset("CarLink-1.1.0-$it.apk", 1_000L + it.length) } +
-            apks.map { asset("CarLink-1.1.0-$it.apk.sha256", 83) }
+            """{"name": "$name", "size": $size, "browser_download_url": "https://github.com/Usman9374/CarPlay/releases/download/v1.1.0/$name"}"""
+        val extra = (apks + apkOnly).map { asset("CarPlay-1.1.0-$it.apk", 1_000L + it.length) } +
+            apks.map { asset("CarPlay-1.1.0-$it.apk.sha256", 83) }
         return base.replace("\"assets\": [", "\"assets\": [" + extra.joinToString(",") + ",")
     }
 
@@ -65,21 +65,21 @@ class ReleaseParserTest {
     @Test fun takesTheApkForThePrimaryAbi() {
         val all = withAbiAssets(listOf("arm64-v8a", "armeabi-v7a", "x86"))
         val arm64 = picked(all, "arm64-v8a", "armeabi-v7a", "armeabi")
-        assertEquals("https://github.com/F-e-n-y-x/CarLink/releases/download/v1.1.0/CarLink-1.1.0-arm64-v8a.apk", arm64.apkUrl)
-        assertEquals("https://github.com/F-e-n-y-x/CarLink/releases/download/v1.1.0/CarLink-1.1.0-arm64-v8a.apk.sha256", arm64.checksumUrl)
+        assertEquals("https://github.com/Usman9374/CarPlay/releases/download/v1.1.0/CarPlay-1.1.0-arm64-v8a.apk", arm64.apkUrl)
+        assertEquals("https://github.com/Usman9374/CarPlay/releases/download/v1.1.0/CarPlay-1.1.0-arm64-v8a.apk.sha256", arm64.checksumUrl)
         assertEquals(1_009L, arm64.apkSize) // the chosen asset's size, not the universal one's
-        assertTrue(picked(all, "armeabi-v7a", "armeabi").apkUrl.endsWith("/CarLink-1.1.0-armeabi-v7a.apk"))
-        assertTrue(picked(all, "x86", "armeabi-v7a").apkUrl.endsWith("/CarLink-1.1.0-x86.apk"))
+        assertTrue(picked(all, "armeabi-v7a", "armeabi").apkUrl.endsWith("/CarPlay-1.1.0-armeabi-v7a.apk"))
+        assertTrue(picked(all, "x86", "armeabi-v7a").apkUrl.endsWith("/CarPlay-1.1.0-x86.apk"))
         // An x86_64 unit has no x86_64 APK: the universal one (it may run arm64 translated), not x86.
-        assertTrue(picked(all, "x86_64", "x86", "arm64-v8a").apkUrl.endsWith("/CarLink-1.1.0.apk"))
+        assertTrue(picked(all, "x86_64", "x86", "arm64-v8a").apkUrl.endsWith("/CarPlay-1.1.0.apk"))
     }
 
     @Test fun fallsBackToTheUniversalApk() {
         val all = withAbiAssets(listOf("arm64-v8a", "armeabi-v7a", "x86"))
         // No matching ABI, no ABI list (the default), or a release from before per-ABI APKs.
         for (release in listOf(picked(all, "armeabi", "mips"), picked(all), picked(fixture("release_ok.json"), "arm64-v8a"))) {
-            assertTrue(release.apkUrl.endsWith("/CarLink-1.1.0.apk"))
-            assertTrue(release.checksumUrl!!.endsWith("/CarLink-1.1.0.apk.sha256"))
+            assertTrue(release.apkUrl.endsWith("/CarPlay-1.1.0.apk"))
+            assertTrue(release.checksumUrl!!.endsWith("/CarPlay-1.1.0.apk.sha256"))
             assertEquals(48_234_567L, release.apkSize)
         }
     }
@@ -89,8 +89,8 @@ class ReleaseParserTest {
         // never a step down to 32-bit armeabi-v7a.
         val json = withAbiAssets(apks = listOf("armeabi-v7a"), apkOnly = listOf("arm64-v8a"))
         val release = picked(json, "arm64-v8a", "armeabi-v7a")
-        assertTrue(release.apkUrl.endsWith("/CarLink-1.1.0.apk"))
-        assertTrue(release.checksumUrl!!.endsWith("/CarLink-1.1.0.apk.sha256"))
+        assertTrue(release.apkUrl.endsWith("/CarPlay-1.1.0.apk"))
+        assertTrue(release.checksumUrl!!.endsWith("/CarPlay-1.1.0.apk.sha256"))
     }
 
     @Test fun testVersionsPickTheAbiApkToo() {
@@ -98,9 +98,9 @@ class ReleaseParserTest {
             "," + fixture("release_ok.json") + "]"
         val release = (ReleaseParser.newest(list, listOf("arm64-v8a")) as ParsedRelease.Usable).release
         assertEquals(AppVersion(1, 2, 0), release.version)
-        assertTrue(release.apkUrl.endsWith("/CarLink-1.2.0-arm64-v8a.apk"))
+        assertTrue(release.apkUrl.endsWith("/CarPlay-1.2.0-arm64-v8a.apk"))
         val source = GitHubReleaseSource(FakeHttp(HttpText(200, withAbiAssets(listOf("x86")))), AppVersion(1, 0, 0), listOf("x86"))
-        assertTrue((source.latest() as CheckOutcome.Newer).release.apkUrl.endsWith("/CarLink-1.1.0-x86.apk"))
+        assertTrue((source.latest() as CheckOutcome.Newer).release.apkUrl.endsWith("/CarPlay-1.1.0-x86.apk"))
     }
 
     /** What releases after 1.1.0 look like: a digest on every asset, one `.sha256`, for the universal APK. */
@@ -110,7 +110,7 @@ class ReleaseParserTest {
 
     @Test fun gitHubsDigestReplacesTheChecksumFile() {
         val arm64 = picked(withDigests(), "arm64-v8a", "armeabi-v7a")
-        assertTrue(arm64.apkUrl.endsWith("/CarLink-1.1.0-arm64-v8a.apk"))
+        assertTrue(arm64.apkUrl.endsWith("/CarPlay-1.1.0-arm64-v8a.apk"))
         assertEquals("ab".repeat(32), arm64.sha256)
         assertNull(arm64.checksumUrl)
         // No checksum file at all is fine too, once GitHub gives the digest.
@@ -121,16 +121,16 @@ class ReleaseParserTest {
     @Test fun anUnusableDigestCountsAsNone() {
         for (digest in listOf("", "null", "sha512:" + "ab".repeat(64), "sha256:abc", "ab".repeat(32))) {
             val release = picked(withDigests(digest), "arm64-v8a")
-            assertTrue(digest, release.apkUrl.endsWith("/CarLink-1.1.0.apk"))
+            assertTrue(digest, release.apkUrl.endsWith("/CarPlay-1.1.0.apk"))
             assertNull(digest, release.sha256)
-            assertTrue(digest, release.checksumUrl!!.endsWith("/CarLink-1.1.0.apk.sha256"))
+            assertTrue(digest, release.checksumUrl!!.endsWith("/CarPlay-1.1.0.apk.sha256"))
         }
     }
 
     @Test fun parsesChecksumFiles() {
         val hex = "a".repeat(64)
         assertEquals(hex, ReleaseParser.parseChecksum(hex))
-        assertEquals(hex, ReleaseParser.parseChecksum("${hex.uppercase()}  CarLink-1.1.0.apk\n"))
+        assertEquals(hex, ReleaseParser.parseChecksum("${hex.uppercase()}  CarPlay-1.1.0.apk\n"))
         assertNull(ReleaseParser.parseChecksum("not a digest"))
         assertNull(ReleaseParser.parseChecksum("abc123"))
         assertNull(ReleaseParser.parseChecksum(""))

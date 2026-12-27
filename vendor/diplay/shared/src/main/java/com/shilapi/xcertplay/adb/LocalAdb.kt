@@ -69,14 +69,21 @@ class LocalAdb(
 
     /** Same as [shell], pushing [stdin] to the command right after the stream opens; no EOF is implied. */
     @Synchronized
-    fun shell(command: String, readTimeoutMillis: Int, stdin: ByteArray?): String? {
+    fun shell(command: String, readTimeoutMillis: Int, stdin: ByteArray?): String? =
+        stream("shell:$command", readTimeoutMillis, stdin) // CarPlay: split, for [service]
+
+    /** CarPlay: one of adbd's own services, such as `root:` (engineering firmware only); its answer, or null. */
+    @Synchronized
+    fun service(name: String): String? = stream(name, READ_TIMEOUT_MS, null)
+
+    private fun stream(destination: String, readTimeoutMillis: Int, stdin: ByteArray?): String? {
         if (cancelled.get()) return null
         if (socket?.isClosed != false && connect(mayAsk = false) != Access.READY) return null
         return try {
             require(readTimeoutMillis in 1..MAX_COMMAND_TIMEOUT_MS)
             socket?.soTimeout = readTimeoutMillis
             val local = nextStreamId++
-            send(AdbPacket(AdbPacket.OPEN, local, 0, "shell:$command\u0000".toByteArray()))
+            send(AdbPacket(AdbPacket.OPEN, local, 0, "$destination\u0000".toByteArray())) // CarPlay
             var remote = 0
             var stdinSent = false
             var finished = false

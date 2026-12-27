@@ -1,6 +1,7 @@
 package com.carlink.core.settings
 
 import android.content.Context
+import com.carlink.core.detect.HeadUnitDetector
 import com.carlink.core.core.Engine
 import com.shilapi.xcertplay.AirPlayPersistence
 
@@ -26,7 +27,8 @@ data class UnifiedSettings(
     /** Minutes after midnight, for [DayNight.SCHEDULE]. */
     val nightStartMinute: Int = 19 * 60,
     val nightEndMinute: Int = 7 * 60,
-    val rightHandDrive: Boolean = false,
+    /** This app is made for right-hand-drive cars; the driver's own choice always wins ([UnifiedSettingsStore.driveSide]). */
+    val rightHandDrive: Boolean = UnifiedSettingsStore.DEFAULT_RIGHT_HAND_DRIVE,
     val soundThroughCarBluetooth: Boolean = false,
     /** How far CarPlay music and video sound is buffered behind the picture ([AudioDelay]). */
     val audioDelay: AudioDelay = AudioDelay.NORMAL,
@@ -44,7 +46,7 @@ data class UnifiedSettings(
     val callAudioAsMedia: Boolean = false,
     /** Press play once a session is back when the phone was playing music as the last one ended. */
     val resumeMusic: Boolean = false,
-    /** Sign CarPlay with this device's own MFi chip over I2C (issue #39), such as an AI box's. */
+    /** Sign CarPlay with this device's own MFi chip over I2C (issue #39), such as an AI box's; on by default on Autochips units. */
     val useBoardMfi: Boolean = false,
     /** The `/dev/i2c-N` where [useBoardMfi] found the chip; empty until found. Saved with [UnifiedSettingsStore.saveBoardMfiPath] only. */
     val boardMfiPath: String = "",
@@ -164,7 +166,7 @@ class UnifiedSettingsStore(context: Context) {
         callLevelDb = prefs.getInt("call_level_db", 0),
         callAudioAsMedia = prefs.getBoolean("call_audio_as_media", false),
         resumeMusic = prefs.getBoolean("resume_music", false),
-        useBoardMfi = prefs.getBoolean("use_board_mfi", false),
+        useBoardMfi = prefs.getBoolean("use_board_mfi", HeadUnitDetector.isAutochips),
         boardMfiPath = prefs.getString("board_mfi_path", "")!!,
         duckMusicForDirections = prefs.getBoolean("duck_music_directions", true),
         sameWifiWired = prefs.getBoolean("same_wifi_wired", false),
@@ -242,12 +244,13 @@ class UnifiedSettingsStore(context: Context) {
         private const val PREFS = "carlink_unified"
         private const val KEY_DRIVE_SIDE_CHOSEN = "drive_side_chosen"
         private const val KEY_STEREO_RIGHT = "stereo_right_hand_drive"
+        const val DEFAULT_RIGHT_HAND_DRIVE = true
 
         /**
          * Right-hand drive: the driver's choice once made, or a stored right (before the marker existed,
-         * right could only be the driver's choice), else the stereo's driver side, else left.
+         * right could only be the driver's choice), else the stereo's driver side, else right ([DEFAULT_RIGHT_HAND_DRIVE]).
          */
         fun driveSide(chosen: Boolean, storedRight: Boolean, stereoRight: Boolean?): Boolean =
-            if (chosen || storedRight) storedRight else stereoRight ?: false
+            if (chosen || storedRight) storedRight else stereoRight ?: DEFAULT_RIGHT_HAND_DRIVE
     }
 }

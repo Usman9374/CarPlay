@@ -81,6 +81,20 @@ object HeadUnitDetector {
      */
     val isFyt: Boolean by lazy { FYT_PROPERTIES.any { SystemProps.get(it) != null } }
 
+    /**
+     * An Autochips head unit (AC8227L, AC8257, ...). It sleeps at ignition off ("quick boot") and announces the wake
+     * only with its own broadcast ([com.carlink.core.entry.CarStart]); AC8257 boards carry Apple's chip on I2C.
+     */
+    val isAutochips: Boolean by lazy {
+        isAutochips(listOf(Build.HARDWARE, Build.BOARD, SystemProps.get("ro.board.platform"), SystemProps.get("ro.hardware")))
+    }
+
+    internal fun isAutochips(fields: List<String?>): Boolean =
+        fields.any { it != null && AUTOCHIPS.containsMatchIn(it) }
+
+    /** "ac8257", "ac8257_demo_1g_32" (CarLink #156), "ac8227l" (#164), "autochips". */
+    private val AUTOCHIPS = Regex("""(^|[^a-z0-9])ac8\d{3}|autochips""", RegexOption.IGNORE_CASE)
+
     private val FYT_PROPERTIES = listOf("ro.lsec.platform", "ro.build.fytmanufacturer", "ro.fyt.uiid")
 
     internal fun hasBattery(context: Context): Boolean {

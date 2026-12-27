@@ -19,9 +19,9 @@ class CarLinkPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_AUTO_BLUETOOTH, true)
         set(value) = prefs.edit().putBoolean(KEY_AUTO_BLUETOOTH, value).apply()
 
-    /** Open the host's main screen when the car starts. */
+    /** Open the host's main screen when the car starts, and connect the last phone ([com.carlink.core.entry.CarStart]). */
     var startOnBoot: Boolean
-        get() = prefs.getBoolean(KEY_START_ON_BOOT, false)
+        get() = prefs.getBoolean(KEY_START_ON_BOOT, true)
         set(value) = prefs.edit().putBoolean(KEY_START_ON_BOOT, value).apply()
 
     /**

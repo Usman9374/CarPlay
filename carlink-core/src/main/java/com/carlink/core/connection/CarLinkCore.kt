@@ -119,6 +119,8 @@ object CarLinkCore {
             ZLinkPause.reassert(app)
             UsbWatcher.get(app).start()
             HeadUnitSignals.install(app)
+            com.carlink.core.entry.CarStart.sync(app)
+            keepCallsInCarPlay(app)
             app.registerComponentCallbacks(MemoryTrimmer)
             deferStartupWork(app)
         }
@@ -167,6 +169,19 @@ object CarLinkCore {
         override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {}
         @Deprecated("Deprecated in Java")
         override fun onLowMemory() { DeviceCapabilities.trimCaches() }
+    }
+
+    /**
+     * Autochips units pair the iPhone with their own hands-free as well, and iOS then sends calls there: CarPlay's
+     * link drop is on by default there (Settings › Sound). A link still down from a session that was killed is
+     * handed back at the next start; DiPlay's own restore runs on BYD cars only.
+     */
+    private fun keepCallsInCarPlay(app: Application) {
+        if (com.carlink.core.detect.HeadUnitDetector.isAutochips && !AirPlayPersistence.hasCarCallLinkDrop(app)) {
+            AirPlayPersistence.saveCarCallLinkDrop(app, true)
+        }
+        com.shilapi.xcertplay.hud.CarMusicLinkDrop.restoreIfNeeded(app)
+        com.shilapi.xcertplay.hud.CarCallLinkDrop.restoreIfNeeded(app)
     }
 
     /**

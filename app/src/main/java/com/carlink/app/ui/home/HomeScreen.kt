@@ -327,6 +327,7 @@ fun HomeScreen(vm: CarLinkViewModel, navigate: (Route) -> Unit,
             override fun useWifi(method: ConnectionMethod, ssid: String, password: String, replaces: String?) = vm.useWifi(method, ssid, password, replaces)
             override fun useLightPicture() = vm.useLightPicture()
             override fun openPictureSettings() = openSettings(com.carlink.core.settings.SettingsCategory.DISPLAY)
+            override fun openConnectionSettings() = openSettings(com.carlink.core.settings.SettingsCategory.CONNECTION)
             override fun openAndroidAutoInfo() = vm.openAndroidAutoInfo()
             override fun openAppPage() { runCatching { appPage.launch(vm.appPageIntent()) }.onFailure { vm.openAppSettings() } }
             override fun setUsbCharging(current: com.shilapi.xcertplay.UsbChargingCurrent) = vm.setUsbCharging(current)

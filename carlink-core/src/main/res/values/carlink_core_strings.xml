@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="carlink_core_usb_always_hint">Tick \'Always\' for CarLink in the USB dialog, so the iPhone connects without asking.</string>
+    <string name="carlink_core_usb_always_hint">Tick \'Always\' for the app in the USB dialog, so the iPhone connects without asking.</string>
     <string name="carlink_core_ipad_no_carplay">iPads and iPods can\'t run CarPlay. Plug in an iPhone.</string>
     <string name="carlink_core_wifi_direct_restarted">This stereo restarted during Wi-Fi Direct. If it keeps happening, use the car hotspot instead.</string>
     <!-- Stands in for a phone's name while CarLink does not know it. On screens only. -->
@@ -9,4 +9,7 @@
     <string name="carlink_core_phone_of_maker">%1$s phone</string>
     <!-- After a phone's model in the list: the phone that connected last. -->
     <string name="carlink_core_last_used">last used</string>
+    <!-- The quiet notification while the app waits for the car to start (entry/CarStart). -->
+    <string name="carlink_car_start_channel">Start with the car</string>
+    <string name="carlink_car_start_title">Ready to start with the car</string>
 </resources>

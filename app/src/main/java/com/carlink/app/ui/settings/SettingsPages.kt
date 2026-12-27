@@ -94,6 +94,19 @@ private fun LazyListScope.connectionPage(ui: SettingsUi, actions: SettingsAction
     val c = ui.connection
     val method = ui.unified.connectionMethod
     if (c.autoConnectPaused) item("paused") { PausedCard(actions::resumeAutoConnect) }
+    // This app signs CarPlay with the stereo's own Apple chip, so without it nothing else on this page matters.
+    if (ui.autochips) item("apple-chip") {
+        SettingsGroup(stringResource(R.string.carlink_settings_group_apple_chip)) {
+            SwitchRow(stringResource(R.string.carlink_settings_board_mfi), ui.unified.useBoardMfi,
+                { on -> actions.update { it.copy(useBoardMfi = on, boardMfiPath = if (on) it.boardMfiPath else "") } },
+                description = boardMfiDetail(ui.unified, ui.boardMfi))
+            if (ui.unified.useBoardMfi && ui.boardMfi == BoardMfi.Search.NoAccess) {
+                GroupDivider()
+                LinkRow(stringResource(R.string.carlink_settings_chip_access), { if (!ui.chipAccessRunning) actions.requestChipAccess() },
+                    chipAccessDetail(ui))
+            }
+        }
+    }
     item("start") {
         SettingsGroup(stringResource(R.string.carlink_settings_group_start)) {
             SwitchRow(stringResource(R.string.carlink_settings_auto_bluetooth), c.autoConnectBluetooth, actions::setAutoConnectBluetooth,
@@ -327,6 +340,19 @@ private fun LazyListScope.carPage(ui: SettingsUi, actions: SettingsActions, open
     if (ui.isByd) item("battery") { BatteryGroup(ui, actions, openSheet) }
 }
 
+/** What asking for the chip does, or what came of it. */
+@Composable
+private fun chipAccessDetail(ui: SettingsUi): String = stringResource(when {
+    ui.chipAccessRunning -> R.string.carlink_settings_chip_access_running
+    else -> when (ui.chipAccess) {
+        null, com.carlink.core.connection.BoardMfiAccess.Result.GRANTED -> R.string.carlink_settings_chip_access_detail
+        com.carlink.core.connection.BoardMfiAccess.Result.NO_ADB -> R.string.carlink_settings_chip_access_no_adb
+        com.carlink.core.connection.BoardMfiAccess.Result.NOT_APPROVED -> R.string.carlink_settings_chip_access_not_approved
+        com.carlink.core.connection.BoardMfiAccess.Result.NOT_ROOT -> R.string.carlink_settings_chip_access_not_root
+        com.carlink.core.connection.BoardMfiAccess.Result.REFUSED -> R.string.carlink_settings_chip_access_refused
+    }
+})
+
 @Composable
 private fun boardMfiDetail(u: com.carlink.core.settings.UnifiedSettings, search: BoardMfi.Search): String {
     val path = (search as? BoardMfi.Search.Found)?.path ?: u.boardMfiPath
@@ -473,7 +499,7 @@ internal fun LazyListScope.advancedPage(category: SettingsCategory, engine: Engi
         val hotspotShown = SettingsVisibility.carHotspotSwitch(method)
         val aaShown = SettingsVisibility.androidAutoOnScreen(c.androidAutoInstalled, c.androidAutoCanRunCar)
         val wiredShown = method == ConnectionMethod.SAME_WIFI
-        val mfiShown = SettingsVisibility.boardMfi(u.useBoardMfi, ui.i2cBusOpen)
+        val mfiShown = !ui.autochips && SettingsVisibility.boardMfi(u.useBoardMfi, ui.i2cBusOpen)
         if (rootShown || hotspotShown || aaShown || wiredShown || mfiShown || ui.stereoBluetoothExternal) item("advanced-carlink") {
             val rows = buildList<@Composable () -> Unit> {
                 // #87: Automatic never picks Same Wi-Fi, so only the explicit choice shows the cable option.

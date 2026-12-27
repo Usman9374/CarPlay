@@ -79,7 +79,7 @@ class PackageInstallerUpdater(context: Context) : UpdateInstaller {
         try {
             installer.openSession(sessionId).use { session ->
                 file.inputStream().use { input ->
-                    session.openWrite("CarLink.apk", 0, file.length()).use { output ->
+                    session.openWrite("CarPlay.apk", 0, file.length()).use { output ->
                         input.copyTo(output, 64 * 1024)
                         session.fsync(output)
                     }

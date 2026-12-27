@@ -94,7 +94,8 @@ class HeadUnitSignalsTest {
 
     @Test fun theStereoDriverSideIsOnlyADefault() {
         assertTrue("stereo says right, never chosen", UnifiedSettingsStore.driveSide(false, false, true))
-        assertFalse("no stereo signal", UnifiedSettingsStore.driveSide(false, false, null))
+        assertTrue("no stereo signal: right-hand drive", UnifiedSettingsStore.driveSide(false, false, null))
+        assertFalse("stereo says left, never chosen", UnifiedSettingsStore.driveSide(false, false, false))
         assertFalse("the driver chose left", UnifiedSettingsStore.driveSide(true, false, true))
         assertTrue("right stored before the marker was the driver's", UnifiedSettingsStore.driveSide(false, true, false))
     }

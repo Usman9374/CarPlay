@@ -10,7 +10,7 @@
     <string name="carlink_home_eyebrow_problem">Problème détecté</string>
 
     <string name="carlink_home_permission_title">Une autorisation est nécessaire</string>
-    <string name="carlink_home_permission_body">Pour trouver votre téléphone et lancer CarPlay ou Android Auto, CarLink doit accéder à la localisation et aux appareils à proximité.</string>
+    <string name="carlink_home_permission_body">Pour trouver votre téléphone et lancer CarPlay ou Android Auto, CarPlay doit accéder à la localisation et aux appareils à proximité.</string>
     <string name="carlink_home_permission_action">Autoriser</string>
 
     <string name="carlink_home_bt_off_title">Le Bluetooth est désactivé</string>
@@ -52,17 +52,17 @@
     <string name="carlink_home_try_again">Réessayer</string>
     <string name="carlink_home_diagnostics">Diagnostic</string>
     <string name="carlink_home_error_auth_title">CarPlay ne peut pas se connecter</string>
-    <string name="carlink_home_error_auth_body">Il manque dans cette version de CarLink des fichiers nécessaires à CarPlay. Aucun iPhone ne peut se connecter. Plus de détails dans Diagnostic.</string>
+    <string name="carlink_home_error_auth_body">Il manque dans cette version de CarPlay des fichiers nécessaires à CarPlay. Aucun iPhone ne peut se connecter. Plus de détails dans Diagnostic.</string>
     <string name="carlink_home_error_iphone_title">Associez d’abord votre iPhone</string>
     <string name="carlink_home_error_iphone_body">Associez-le une fois à cet écran en Bluetooth. Sinon, branchez-le avec un câble USB : aucune association n’est nécessaire.</string>
     <string name="carlink_home_error_hotspot_details_title">Indiquez le Wi-Fi de la voiture</string>
     <string name="carlink_home_error_hotspot_details_body">Saisissez une fois le nom et le mot de passe du Wi-Fi de la voiture. Ensuite, votre téléphone s’y connectera tout seul.</string>
     <string name="carlink_home_error_hotspot_off_title">Le Wi-Fi de la voiture est coupé</string>
-    <string name="carlink_home_error_hotspot_off_body">Activez-le ici. CarLink réessaie dès que vous revenez.</string>
+    <string name="carlink_home_error_hotspot_off_body">Activez-le ici. CarPlay réessaie dès que vous revenez.</string>
     <string name="carlink_home_error_hotspot_off_body_direct_crashes">Cet autoradio redémarre quand on utilise le Wi-Fi Direct. Pour le sans-fil, activez le Wi-Fi de la voiture.</string>
     <string name="carlink_home_error_hotspot_off_body_no_direct">Cet écran n’a pas le Wi-Fi Direct. Pour le sans-fil, activez le Wi-Fi de la voiture.</string>
     <string name="carlink_home_error_wifi_details_title">Ajoutez le mot de passe du Wi-Fi</string>
-    <string name="carlink_home_error_wifi_details_body">CarLink le donnera à votre téléphone, qui se connectera tout seul.</string>
+    <string name="carlink_home_error_wifi_details_body">CarPlay le donnera à votre téléphone, qui se connectera tout seul.</string>
     <string name="carlink_home_error_wifi_not_joined_title">Cet écran n’est pas connecté à votre Wi-Fi</string>
     <string name="carlink_home_error_wifi_not_joined_body">Avec le mode Même réseau Wi-Fi, cet écran et votre téléphone doivent être sur le même réseau.</string>
     <string name="carlink_home_error_engine_title">Connexion impossible</string>
@@ -80,7 +80,7 @@
     <string name="carlink_home_bt_chip_on">Activé</string>
     <!-- "Forget": remove the phone from CarLink. %1$s = its name -->
     <string name="carlink_home_forget_title">Oublier %1$s ?</string>
-    <string name="carlink_home_forget_body">CarLink retire ce téléphone du Bluetooth de cet écran et efface ses connexions passées. Si Android refuse, les paramètres Bluetooth s’ouvrent pour le supprimer. Si l’autoradio a son propre Bluetooth, supprimez-y aussi le téléphone.</string>
+    <string name="carlink_home_forget_body">CarPlay retire ce téléphone du Bluetooth de cet écran et efface ses connexions passées. Si Android refuse, les paramètres Bluetooth s’ouvrent pour le supprimer. Si l’autoradio a son propre Bluetooth, supprimez-y aussi le téléphone.</string>
     <!-- Button: remove the phone from CarLink. -->
     <string name="carlink_home_forget_action">Oublier</string>
     <string name="carlink_home_add_phone">Ajouter un téléphone</string>
@@ -121,7 +121,7 @@
     <string name="carlink_home_phones_title">Téléphones</string>
     <string name="carlink_home_phones_hint">Appuyez sur un téléphone pour le connecter.</string>
     <string name="carlink_home_kind_title">C’est quel type de téléphone ?</string>
-    <string name="carlink_home_kind_body">CarLink ouvre CarPlay pour un iPhone, et Android Auto pour un téléphone Android.</string>
+    <string name="carlink_home_kind_body">CarPlay ouvre CarPlay pour un iPhone, et Android Auto pour un téléphone Android.</string>
     <!-- The phone never answered and looks like the other kind; the button next to it is carlink_home_use_engine. -->
     <string name="carlink_home_error_is_android_title">On dirait un téléphone Android</string>
     <string name="carlink_home_error_is_android_body">CarPlay ne marche qu’avec un iPhone. Pour ce téléphone, utilisez Android Auto.</string>
@@ -151,7 +151,7 @@
     <!-- %1$s = the Wi-Fi network's name -->
     <string name="carlink_home_same_wifi_title">Mot de passe de %1$s</string>
     <string name="carlink_home_wifi_dialog_title">Ajoutez votre Wi-Fi</string>
-    <string name="carlink_home_wifi_dialog_body">CarLink l’enregistre sur cet écran et réessaie.</string>
+    <string name="carlink_home_wifi_dialog_body">CarPlay l’enregistre sur cet écran et réessaie.</string>
     <string name="carlink_home_same_wifi_password">Mot de passe Wi-Fi</string>
     <string name="carlink_home_same_wifi_save">Enregistrer</string>
     <string name="carlink_home_same_wifi_enter">Ajouter le mot de passe</string>
@@ -184,7 +184,7 @@
     <!-- Home's notice box, until the driver closes it (ui/home/HomeMessages). -->
     <string name="carlink_message_direct_video">Sortie vidéo directe activée. Vous pouvez la changer dans Paramètres › Affichage › Résolution, images par seconde et vidéo.</string>
     <string name="carlink_message_bluetooth_again">Android Auto n’a pas démarré. Désactivez puis réactivez le Bluetooth du téléphone.</string>
-    <string name="carlink_message_hotspot_unreadable">CarLink ne peut pas lire le Wi-Fi de cet autoradio. Saisissez son nom et son mot de passe dans Paramètres › Connexion.</string>
+    <string name="carlink_message_hotspot_unreadable">CarPlay ne peut pas lire le Wi-Fi de cet autoradio. Saisissez son nom et son mot de passe dans Paramètres › Connexion.</string>
     <string name="carlink_message_close">Fermer ce message</string>
     <string name="carlink_home_error_wifi_off_title">Le Wi-Fi est désactivé</string>
     <string name="carlink_home_error_wifi_off_body">L’image passe par le Wi-Fi : activez-le. Pas besoin d’être connecté à un réseau.</string>
@@ -195,13 +195,13 @@
     <string name="carlink_home_error_camera_privacy_title">L’accès à la caméra est coupé</string>
     <string name="carlink_home_error_camera_privacy_body">Tant qu’il est coupé, Android bloque ce téléphone en USB. Activez-le, puis rebranchez le téléphone.</string>
     <string name="carlink_home_error_permissions_title">Autorisations nécessaires</string>
-    <string name="carlink_home_error_permissions_body">Pour connecter votre téléphone, autorisez CarLink à accéder aux appareils à proximité et à la localisation.</string>
-    <string name="carlink_home_error_overlay_title">Autorisez CarLink à s’afficher par-dessus</string>
+    <string name="carlink_home_error_permissions_body">Pour connecter votre téléphone, autorisez CarPlay à accéder aux appareils à proximité et à la localisation.</string>
+    <string name="carlink_home_error_overlay_title">Autorisez CarPlay à s’afficher par-dessus</string>
     <string name="carlink_home_error_overlay_body">Ainsi, CarPlay ou Android Auto s’ouvre dès que votre téléphone se connecte.</string>
     <!-- Home, after setup: the floating switcher is on but "Display over other apps" is not allowed (ui/home/OverlayAsk). -->
     <string name="carlink_home_overlay_ask_title">Le bouton flottant ne peut pas s’afficher</string>
     <!-- Two short lines on a card: at most about 40 letters. "Display over other apps" is Android's name of the permission in your language. -->
-    <string name="carlink_home_overlay_ask_body">Autorisez CarLink à s’afficher par-dessus les applications</string>
+    <string name="carlink_home_overlay_ask_body">Autorisez CarPlay à s’afficher par-dessus les applications</string>
     <!-- %1$s: CarPlay or Android Auto. -->
     <string name="carlink_home_error_overlay_engine_body">Ainsi, %1$s s’ouvre dès que votre téléphone se connecte.</string>
     <string name="carlink_home_error_vpn_title">Autorisez la connexion CarPlay</string>
@@ -216,7 +216,7 @@
     <string name="carlink_home_error_car_wifi_title">Cet écran n’a pas pu démarrer son Wi-Fi</string>
     <string name="carlink_home_error_direct_taken_title">Une autre connexion Wi-Fi Direct est encore ouverte</string>
     <string name="carlink_home_error_direct_taken_body">Fermez-la pour vous connecter. Si cela ne suffit pas, redémarrez l’autoradio.</string>
-    <string name="carlink_home_error_car_wifi_body">Désactivez puis réactivez le Wi-Fi de cet écran. CarLink réessaie dès que vous revenez.</string>
+    <string name="carlink_home_error_car_wifi_body">Désactivez puis réactivez le Wi-Fi de cet écran. CarPlay réessaie dès que vous revenez.</string>
     <string name="carlink_home_error_mfi_chip_title">La puce MFi de cet appareil ne répond pas</string>
     <string name="carlink_home_error_mfi_chip_body">Votre iPhone n’est pas en cause. Redémarrez cet appareil, ou désactivez « Utiliser la puce MFi de cet appareil » dans Paramètres › Connexion › Avancé.</string>
     <string name="carlink_home_error_auth_failed_title">CarPlay n’a pas pu se connecter</string>
@@ -277,7 +277,7 @@
     <string name="carlink_home_direct_restarted_use_hotspot">Wi-Fi de la voiture</string>
     <string name="carlink_home_direct_restarted_later">Pas maintenant</string>
     <string name="carlink_home_cable_title">Connexion par câble USB</string>
-    <string name="carlink_home_cable_body">1. Branchez votre téléphone au port USB de l’autoradio. Le câble doit transférer des données, pas seulement recharger.\n2. iPhone : CarPlay démarre tout seul. Android : déverrouillez le téléphone et acceptez Android Auto si on vous le demande.\n3. Si l’écran demande quelle application ouvrir, choisissez CarLink et cochez « Toujours ».</string>
+    <string name="carlink_home_cable_body">1. Branchez votre téléphone au port USB de l’autoradio. Le câble doit transférer des données, pas seulement recharger.\n2. iPhone : CarPlay démarre tout seul. Android : déverrouillez le téléphone et acceptez Android Auto si on vous le demande.\n3. Si l’écran demande quelle application ouvrir, choisissez CarPlay et cochez « Toujours ».</string>
     <string name="carlink_home_cable_ok">J’ai compris</string>
     <string name="carlink_home_error_usb_title">La connexion USB a échoué</string>
     <!-- Wired CarPlay that started and then lost the cable link: the port may be too weak for normal charging (#97). -->
@@ -342,14 +342,14 @@
     <string name="carlink_home_open_aa_settings">Ouvrir les paramètres Android Auto</string>
     <string name="carlink_home_error_hu_server_title">Démarrez le serveur d’Android Auto</string>
     <string name="carlink_home_error_hu_server_stuck_title">Redémarrez le serveur d’Android Auto</string>
-    <string name="carlink_home_error_hu_server_stuck_body">Il est resté bloqué sur une connexion précédente. CarLink réessaie dès que vous revenez.</string>
-    <string name="carlink_home_error_hu_server_body">Android Auto en a besoin pour s’afficher sur cet écran. CarLink réessaie dès que vous revenez.</string>
+    <string name="carlink_home_error_hu_server_stuck_body">Il est resté bloqué sur une connexion précédente. CarPlay réessaie dès que vous revenez.</string>
+    <string name="carlink_home_error_hu_server_body">Android Auto en a besoin pour s’afficher sur cet écran. CarPlay réessaie dès que vous revenez.</string>
     <!-- A failure's timeline: the step it stopped on is red. -->
     <!-- Forget and re-pair (Home's failure card, Settings › Connection). -->
     <string name="carlink_repair_action">Supprimer et réassocier</string>
     <!-- %1$s = the phone's name -->
     <string name="carlink_repair_title">Supprimer %1$s et recommencer ?</string>
-    <string name="carlink_repair_body">CarLink oublie ce téléphone : son association Bluetooth et ses connexions passées. Les paramètres Bluetooth s’ouvrent ensuite pour l’associer à nouveau. Sur le téléphone, supprimez aussi cette voiture de la liste Bluetooth.</string>
+    <string name="carlink_repair_body">CarPlay oublie ce téléphone : son association Bluetooth et ses connexions passées. Les paramètres Bluetooth s’ouvrent ensuite pour l’associer à nouveau. Sur le téléphone, supprimez aussi cette voiture de la liste Bluetooth.</string>
     <string name="carlink_repair_confirm">Supprimer et réassocier</string>
     <string name="carlink_repair_settings_detail">Si le sans-fil bloque souvent : recommencez à zéro avec un téléphone</string>
 
@@ -441,12 +441,12 @@
     <string name="carlink_home_fix_car_link">Ouvrir les infos de Car Link</string>
     <string name="carlink_home_fix_steps">Voir les étapes</string>
     <!-- "App page": Android's App info screen for CarLink. -->
-    <string name="carlink_home_fix_app_page">Ouvrir les infos de CarLink</string>
+    <string name="carlink_home_fix_app_page">Ouvrir les infos de CarPlay</string>
     <!-- Under "Open CarLink's app page": when Android shows no question for the permission. -->
     <string name="carlink_home_fix_app_page_sub">Si Android ne vous demande rien</string>
     <!-- The names in it (Version, Start head unit server, ⋮) are Android Auto's own: write them as Android Auto shows them in your language. Same below. -->
-    <string name="carlink_home_server_steps">1. Appuyez sur « Ouvrir les paramètres Android Auto ».\n2. Descendez jusqu’à « Version », appuyez 10 fois dessus, puis acceptez les paramètres pour les développeurs.\n3. Ouvrez le menu ⋮ en haut à droite et appuyez sur « Démarrer le serveur de l’unité principale ».\n4. Revenez ici : CarLink réessaie tout seul.</string>
-    <string name="carlink_home_server_steps_stuck">1. Appuyez sur « Ouvrir les paramètres Android Auto ».\n2. Dans le menu ⋮, appuyez sur « Arrêter le serveur de l’unité principale », puis sur « Démarrer le serveur de l’unité principale ».\n3. Revenez ici : CarLink réessaie tout seul.\n\nToujours bloqué ? Appuyez sur « Ouvrir les infos de l’application », puis sur « Forcer l’arrêt ». Redémarrez ensuite le serveur de l’unité principale.</string>
+    <string name="carlink_home_server_steps">1. Appuyez sur « Ouvrir les paramètres Android Auto ».\n2. Descendez jusqu’à « Version », appuyez 10 fois dessus, puis acceptez les paramètres pour les développeurs.\n3. Ouvrez le menu ⋮ en haut à droite et appuyez sur « Démarrer le serveur de l’unité principale ».\n4. Revenez ici : CarPlay réessaie tout seul.</string>
+    <string name="carlink_home_server_steps_stuck">1. Appuyez sur « Ouvrir les paramètres Android Auto ».\n2. Dans le menu ⋮, appuyez sur « Arrêter le serveur de l’unité principale », puis sur « Démarrer le serveur de l’unité principale ».\n3. Revenez ici : CarPlay réessaie tout seul.\n\nToujours bloqué ? Appuyez sur « Ouvrir les infos de l’application », puis sur « Forcer l’arrêt ». Redémarrez ensuite le serveur de l’unité principale.</string>
     <string name="carlink_home_server_app_info">Ouvrir les infos de l’application</string>
     <!-- Under the cable's steps, where wireless is not possible on this stereo. -->
     <string name="carlink_home_cable_why">Pour le sans-fil, votre téléphone doit se connecter au Bluetooth de cet écran. Sur cet autoradio, les applications ne peuvent pas l’utiliser.</string>

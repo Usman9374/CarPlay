@@ -861,7 +861,11 @@ class CarLinkViewModel(application: Application) : AndroidViewModel(application)
 
     fun setAutoConnectUsb(on: Boolean) { preferences.autoConnectUsb = on; _connection.value = readConnection() }
     fun setAutoConnectBluetooth(on: Boolean) { preferences.autoConnectBluetooth = on; _connection.value = readConnection() }
-    fun setStartOnBoot(on: Boolean) { preferences.startOnBoot = on; _connection.value = readConnection() }
+    fun setStartOnBoot(on: Boolean) {
+        preferences.startOnBoot = on
+        com.carlink.core.entry.CarStart.sync(app)
+        _connection.value = readConnection()
+    }
     fun resumeAutoConnect() { preferences.autoConnectPaused = false; _connection.value = readConnection() }
     fun setWirelessOnExternalBluetooth(on: Boolean) {
         preferences.wirelessOnExternalBluetooth = on

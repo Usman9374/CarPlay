@@ -86,7 +86,7 @@ class CarLinkApplication : App() {
         nameEngineTexts()
         AppLanguage.onChanged = ::nameEngineTexts
         AppLocale.hostLanguage = AppLanguage::current
-        HostIntegration.mediaSessionTag = "CarLink Android Auto"
+        HostIntegration.mediaSessionTag = "CarPlay app Android Auto"
         HostIntegration.toastHandler = { context, text, forced ->
             val hint = text.toString() == context.getString(com.andrerinas.openheadunit.R.string.wifi_disconnect_toast)
             val message = if (forced) EngineToastFilter.message(text.toString(), context::getString) else null
@@ -97,7 +97,7 @@ class CarLinkApplication : App() {
         }
         com.carlink.app.ui.HomeRequests.wireDiPlay()
         CarPlayHostIntegration.appName = name
-        CarPlayHostIntegration.mediaSessionTag = "CarLink CarPlay"
+        CarPlayHostIntegration.mediaSessionTag = "CarPlay app"
         CarPlayHostIntegration.toastHandler = { context, text ->
             Log.i(TOAST_TAG, "CarPlay engine toast: ${EngineToastFilter.english(context, text.toString())}")
             true

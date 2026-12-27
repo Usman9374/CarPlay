@@ -22,7 +22,7 @@
     <string name="carlink_engine_cp_direct_output_detail">Más ligera para autorradios lentos. Pruébala si CarPlay va a tirones, o si hay sonido con la pantalla en negro.</string>
     <string name="carlink_engine_cp_avc_sw">Decodificar el vídeo por software</string>
     <string name="carlink_engine_cp_avc_sw_detail">El procesador decodifica la pantalla de CarPlay en lugar del chip de vídeo. Pruébalo si CarPlay se queda en negro. El autorradio trabaja más y puede ir más lento.</string>
-    <string name="carlink_engine_cp_avc_sw_automatic">CarLink lo ha activado solo, porque el chip de vídeo no mostraba imagen. Desactívalo para volver a probarlo.</string>
+    <string name="carlink_engine_cp_avc_sw_automatic">CarPlay lo ha activado solo, porque el chip de vídeo no mostraba imagen. Desactívalo para volver a probarlo.</string>
     <string name="carlink_engine_cp_hevc_sw">Decodificar HEVC por software</string>
     <string name="carlink_engine_cp_hevc_sw_detail">El procesador decodifica HEVC en lugar del chip de vídeo.</string>
     <string name="carlink_engine_cp_smooth">Vídeo más fluido (en pruebas)</string>
@@ -40,7 +40,7 @@
     <string name="carlink_engine_cp_clear_prompts">Voz del GPS más clara por USB</string>
     <string name="carlink_engine_cp_clear_prompts_detail">Pide al iPhone las indicaciones y respuestas de Siri con más calidad que una llamada. Desactívalo si el GPS deja de oírse.</string>
     <string name="carlink_engine_cp_music_link_drop">Desconectar la música Bluetooth</string>
-    <string name="carlink_engine_cp_music_link_drop_detail">Para CarPlay sin cables cuando la música se pausa sola o suena donde no debe. CarLink desconecta del iPhone la música Bluetooth de esta pantalla y la vuelve a conectar después. Algunos autorradios no pueden hacerlo o se quedan desconectados hasta que los vuelves a conectar. Las llamadas siguen conectadas.</string>
+    <string name="carlink_engine_cp_music_link_drop_detail">Para CarPlay sin cables cuando la música se pausa sola o suena donde no debe. CarPlay desconecta del iPhone la música Bluetooth de esta pantalla y la vuelve a conectar después. Algunos autorradios no pueden hacerlo o se quedan desconectados hasta que los vuelves a conectar. Las llamadas siguen conectadas.</string>
     <string name="carlink_engine_cp_echo">Cancelar el eco en llamadas</string>
     <string name="carlink_engine_cp_echo_detail">La otra persona oye menos eco.</string>
     <string name="carlink_engine_cp_voice">Voces más claras en llamadas</string>

@@ -28,5 +28,5 @@
     </style>
 
     <!-- CarLink's entry in Android Auto's exit menu, in place of DiAuto's Quick Settings. -->
-    <string name="carlink_engine_open_carlink">Open CarLink</string>
+    <string name="carlink_engine_open_carlink">Open the app</string>
 </resources>

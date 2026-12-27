@@ -1,5 +1,7 @@
 # CarLink user guide
 
+> This guide comes from CarLink and still uses its name for the app. What is different here: [README](../README.md) and [CHANGELOG](../CHANGELOG.md).
+
 Everything a driver may want to know beyond the [README](../README.md): first-time setup, how
 CarLink picks and connects a phone, updates, the screens and settings, connection times and the
 known limits. Problems and their fixes are in [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
@@ -203,14 +205,14 @@ Galaxy S25 Ultra, from plug-in or Connect to the first picture, 2026-10-09:
 
 Your stereo may be slower. Drivers' logs often show 3 to 5 s for CarPlay over USB on one MediaTek
 stereo, and 9 to 14 s for wireless Android Auto on another screen. Each engine writes always-on timing lines (`WIRED_TIMING`, `WIRELESS_TIMING`) to its
-log, so any device can be measured; see [BUILDING.md › Testing on a device](BUILDING.md#testing-on-a-device).
+log, so any device can be measured.
 
 ## Known limits
 
 - **Some stereos cannot connect wirelessly yet.** On many FYT and ZLink-type stereos the
   Bluetooth is a separate module; the phone pairs with that module, not with Android. Wireless
   CarPlay and Android Auto both start over Bluetooth, so CarLink must talk to the module. It can on
-  some stereos (the README's [list](../README.md#does-it-fit-your-stereo)) and not on others. Where
+  some stereos and not on others. Where
   it can't, Home says "Wireless isn't available on this stereo yet" and Diagnostics names what it
   found. Use a USB cable there. See [troubleshooting](TROUBLESHOOTING.md#while-connecting) and
   [design/EXTERNAL_BLUETOOTH.md](../design/EXTERNAL_BLUETOOTH.md).
@@ -229,7 +231,5 @@ log, so any device can be measured; see [BUILDING.md › Testing on a device](BU
 - **A tablet is not a Bluetooth car kit.** It has no hands-free or car-audio role, so the phone
   never connects to it by itself when you get in. CarLink starts the connection instead (Home
   shown, Connect, plug-in). A car head unit with those roles is reconnected by the phone itself.
-- **CarPlay needs authentication files** that are not part of this repository. The release APK
-  includes them; a build from source does not (see
-  [BUILDING.md](BUILDING.md#carplay-authentication-files-not-in-git)). Without them Android Auto
-  still works and Home says why CarPlay cannot sign in.
+- **CarPlay needs the stereo's Apple chip.** Without a chip the app can reach, only Android Auto works; Settings › Connection says why
+  (see [ASSESSMENT.md](ASSESSMENT.md#signing-in-to-carplay)).

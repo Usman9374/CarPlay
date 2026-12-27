@@ -78,6 +78,11 @@ data class SettingsUi(
     val i2cBusOpen: Boolean = false,
     /** What the search for that chip came to. */
     val boardMfi: com.carlink.core.connection.BoardMfi.Search = com.carlink.core.connection.BoardMfi.Search.NotDone,
+    /** An Autochips stereo, whose board usually has Apple's chip: Connection shows it on the page itself. */
+    val autochips: Boolean = false,
+    /** What came of the last [SettingsActions.requestChipAccess]; null until asked, or while it runs ([chipAccessRunning]). */
+    val chipAccess: com.carlink.core.connection.BoardMfiAccess.Result? = null,
+    val chipAccessRunning: Boolean = false,
     /** Enabled vendor projection apps that take the phone first (ZLink, FYT's Car Link), by name. */
     val otherProjectionApps: List<String> = emptyList(),
 )
@@ -91,6 +96,8 @@ interface SettingsActions {
     fun setAutoConnectBluetooth(on: Boolean) {}
     fun setAutoConnectUsb(on: Boolean) {}
     fun setStartOnBoot(on: Boolean) {}
+    /** Asks the stereo's own ADB for access to Apple's chip (BoardMfiAccess). */
+    fun requestChipAccess() {}
     fun setFloatingSwitcher(on: Boolean) {}
     /** "Wireless through the stereo's Bluetooth module (experimental)" (CarLinkPreferences.wirelessOnExternalBluetooth). */
     fun setWirelessOnExternalBluetooth(on: Boolean) {}

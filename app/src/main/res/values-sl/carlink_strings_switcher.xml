@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Floating switcher: the round button over CarPlay / Android Auto and the panel it opens. -->
-    <string name="carlink_switcher_bubble">Upravljanje CarLinka</string>
+    <string name="carlink_switcher_bubble">Upravljanje CarPlaya</string>
     <!-- %1$s: the running engine, %2$s: the engine that starts, %3$s: the phone switched to. -->
     <string name="carlink_switcher_switch_body">%1$s se bo ustavil. %2$s se zažene na telefonu %3$s.</string>
     <!-- %1$s: the phone (or the engine when the phone has no name). -->
@@ -19,7 +19,7 @@
     <string name="carlink_switcher_stereo_apps_value">Zaganjalnik</string>
     <!-- The CarLink tile's value: it opens CarLink's Home. -->
     <string name="carlink_switcher_open">Odpri</string>
-    <string name="carlink_switcher_open_carlink">Odpri CarLink</string>
+    <string name="carlink_switcher_open_carlink">Odpri CarPlay</string>
     <string name="carlink_switcher_reconnecting">Ponovno povezovanje</string>
     <!-- %1$d: the step, %2$d: the number of steps. -->
     <string name="carlink_switcher_step_of">Korak %1$d od %2$d</string>

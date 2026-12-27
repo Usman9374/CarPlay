@@ -40,6 +40,7 @@ import com.shilapi.xcertplay.airplay.VideoResourceStore
 import com.shilapi.xcertplay.airplay.spoolVideoResource
 import com.shilapi.xcertplay.airplay.VideoPlaybackDelivery
 import com.shilapi.xcertplay.hud.BydBluetoothSuspend
+import com.shilapi.xcertplay.hud.CarCallLinkDrop // CarPlay
 import com.shilapi.xcertplay.hud.CarMusicLinkDrop
 import com.shilapi.xcertplay.hud.BydNavigationOutputs
 import com.shilapi.xcertplay.iap2.session.Iap2Session
@@ -479,6 +480,11 @@ class CarPlayController(
                 enabled = btPrefs.getBoolean("car_music_link_drop", false),
                 carBluetoothAudio = airPlayConfig.disableAudioOutput, address = sessionIphone,
                 stillActive = { !closed && activeSession === session && !session.isClosed }) { debugLog(it) }
+            // CarPlay: calls belong to CarPlay while it runs, not to the car's own hands-free link.
+            CarCallLinkDrop.start(appContext, this@CarPlayController,
+                enabled = btPrefs.getBoolean("car_call_link_drop", false),
+                carBluetoothAudio = airPlayConfig.disableAudioOutput, address = sessionIphone,
+                stillActive = { !closed && activeSession === session && !session.isClosed }) { debugLog(it) }
             if (replacement) restoreDashboardContent(session)
             if (config.transport == CarPlayTransport.WIRED) wiredTimeline.mark(WiredStartupTimeline.Milestone.SESSION_ACTIVE) // CarLink
             debugLog(
@@ -498,6 +504,7 @@ class CarPlayController(
                 BydBluetoothSuspend.resume(appContext, this@CarPlayController) { debugLog(it) }
                 // Marked as connection diagnostics: the restore lands after the session, and the report keeps those.
                 CarMusicLinkDrop.stop(appContext, this@CarPlayController) { connectionDiagnostic(it) }
+                CarCallLinkDrop.stop(appContext, this@CarPlayController) { connectionDiagnostic(it) } // CarPlay
                 com.shilapi.xcertplay.glance.CarPlayGlance.setConnected(false)
                 videoListener?.onVideoSessionEnded()
                 synchronized(playbackStatus) {
@@ -914,6 +921,7 @@ class CarPlayController(
         closeSetupStep("setup keep-alive") { cancelSetupKeepAlive() }
         closeSetupStep("BYD Bluetooth") { BydBluetoothSuspend.resume(appContext, this) { debugLog(it) } }
         closeSetupStep("car music link") { CarMusicLinkDrop.stop(appContext, this) { connectionDiagnostic(it) } }
+        closeSetupStep("car calls link") { CarCallLinkDrop.stop(appContext, this) { connectionDiagnostic(it) } } // CarPlay
         closeSetupStep("startup timer") { startupTimer.shutdownNow() }
         closeSetupStep("manual hotspot") { (hotspot as? ManualHotspotManager)?.close() }
         val teardownStarted = System.nanoTime()

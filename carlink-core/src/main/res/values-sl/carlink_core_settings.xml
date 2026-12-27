@@ -22,7 +22,7 @@
     <string name="carlink_engine_cp_direct_output_detail">Manj obremeni počasne avtoradie. Poskusite, če CarPlay zaostaja ali predvaja zvok ob črnem zaslonu.</string>
     <string name="carlink_engine_cp_avc_sw">Programski video dekoder</string>
     <string name="carlink_engine_cp_avc_sw_detail">Glavni zaslon CarPlay dekodira procesor namesto video čipa. Poskusite, če CarPlay ostane črn. Bolj obremeni avtoradio in je lahko počasnejše.</string>
-    <string name="carlink_engine_cp_avc_sw_automatic">CarLink je to vklopil sam, ker video čip ni prikazal slike. Izklopite, da znova poskusite z video čipom.</string>
+    <string name="carlink_engine_cp_avc_sw_automatic">CarPlay je to vklopil sam, ker video čip ni prikazal slike. Izklopite, da znova poskusite z video čipom.</string>
     <string name="carlink_engine_cp_hevc_sw">Programski dekoder HEVC</string>
     <string name="carlink_engine_cp_hevc_sw_detail">HEVC dekodira procesor namesto video čipa.</string>
     <string name="carlink_engine_cp_smooth">Gladek video (preizkusno)</string>
@@ -40,7 +40,7 @@
     <string name="carlink_engine_cp_clear_prompts">Jasen glas navigacije prek USB</string>
     <string name="carlink_engine_cp_clear_prompts_detail">iPhone prosi za navodila in Sirijine odgovore v boljši kakovosti od telefonske (8 kHz). Izklopite, če navodila utihnejo.</string>
     <string name="carlink_engine_cp_music_link_drop">Prekini Bluetooth za glasbo</string>
-    <string name="carlink_engine_cp_music_link_drop_detail">Za brezžični CarPlay, pri katerem se glasba sama ustavi ali predvaja na napačnem mestu. CarLink prekine glasbo Bluetooth med tem zaslonom in iPhonom ter jo pozneje znova poveže. Nekateri avtoradii tega ne zmorejo ali ostanejo nepovezani, dokler jih znova ne povežete. Klici ostanejo povezani.</string>
+    <string name="carlink_engine_cp_music_link_drop_detail">Za brezžični CarPlay, pri katerem se glasba sama ustavi ali predvaja na napačnem mestu. CarPlay prekine glasbo Bluetooth med tem zaslonom in iPhonom ter jo pozneje znova poveže. Nekateri avtoradii tega ne zmorejo ali ostanejo nepovezani, dokler jih znova ne povežete. Klici ostanejo povezani.</string>
     <string name="carlink_engine_cp_echo">Odpravljanje odmeva pri klicih</string>
     <string name="carlink_engine_cp_echo_detail">Zmanjša odmev, ki ga sogovornik sliši med klicem.</string>
     <string name="carlink_engine_cp_voice">Jasnejši glasovi pri klicih</string>

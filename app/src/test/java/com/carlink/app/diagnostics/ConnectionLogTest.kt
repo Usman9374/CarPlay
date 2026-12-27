@@ -211,10 +211,10 @@ class ConnectionLogTest {
 
     @Test fun aDrivingSideTheStereoReportedIsNotTheDriversChange() {
         val store = com.carlink.core.settings.UnifiedSettingsStore(context)
-        store.saveStereoDriveSide(true)
-        assertTrue(store.load().rightHandDrive)
+        store.saveStereoDriveSide(false)
+        assertFalse(store.load().rightHandDrive)
         assertTrue(aSettings, "Driving side" !in aSettings)
-        store.save(store.load().copy(rightHandDrive = false)); store.save(store.load().copy(rightHandDrive = true))
+        store.save(store.load().copy(rightHandDrive = true)); store.save(store.load().copy(rightHandDrive = false))
         assertTrue(aSettings, "Driving side: " in aSettings)
     }
 

@@ -44,6 +44,9 @@
         <package android:name="com.heytap.opluscarlink" />
         <package android:name="com.google.android.projection.sink" />
         <package android:name="com.autochips.carplayapp" />
+        <package android:name="com.autochips.carplay" />
+        <!-- The original CarLink, which reacts to the same phone when both are installed. -->
+        <package android:name="com.carlink.app" />
         <!-- FYT's main service (toolkit binder) and floating button: FytHeadUnit. -->
         <package android:name="com.syu.ms" />
         <package android:name="com.fyt.screenbutton" />
@@ -116,6 +119,11 @@
             </intent-filter>
         </receiver>
 
+        <!-- Hears the wake broadcast of stereos that sleep at ignition off (entry/CarStart); Autochips units only. -->
+        <service
+            android:name="com.carlink.core.entry.CarStartService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
         <!-- Android Auto engine command endpoint (connection/aa); lives in (and starts) the ":aa" process. -->
         <receiver
             android:name="com.carlink.core.connection.aa.AaCommandReceiver"

@@ -74,8 +74,8 @@
     <string name="carlink_diag_stereo_bt_external_denied_body">Najdeno: %1$s. Vtičnica Bluetooth modula obstaja, a Android aplikacijam blokira njeno uporabo, zato se brezžični CarPlay in Android Auto prek nje na tem avtoradiu ne moreta zagnati. Kabel USB deluje.</string>
     <string name="carlink_diag_stereo_bt_maybe">Bluetooth avtoradia je morda ločen modul</string>
     <string name="carlink_diag_stereo_bt_maybe_body">Najdeno: %1$s. Vaš telefon je seznanjen z Androidovim Bluetoothom tega avtoradia, zato brezžična povezava morda vseeno deluje. Če ne, deluje kabel USB.</string>
-    <string name="carlink_diag_stereo_bt_proven_module">Brezžična povezava je nazadnje uspela prek modula Bluetooth avtoradia, zato ga CarLink uporablja.</string>
-    <string name="carlink_diag_stereo_bt_proven_own">Brezžična povezava je nazadnje uspela prek Androidovega Bluetootha tega avtoradia, zato ga CarLink uporablja.</string>
+    <string name="carlink_diag_stereo_bt_proven_module">Brezžična povezava je nazadnje uspela prek modula Bluetooth avtoradia, zato ga CarPlay uporablja.</string>
+    <string name="carlink_diag_stereo_bt_proven_own">Brezžična povezava je nazadnje uspela prek Androidovega Bluetootha tega avtoradia, zato ga CarPlay uporablja.</string>
     <string name="carlink_diag_stereo_bt_override_note">„Brezžično prek modula Bluetooth avtoradia (preizkusno)“ je v Nastavitvah vklopljeno.</string>
     <string name="carlink_diag_stereo_signal_service">deluje storitev modula Bluetooth</string>
     <string name="carlink_diag_stereo_signal_fyt_setting">nastavitve avtoradia navajajo zunanji modul Bluetooth</string>
@@ -89,7 +89,7 @@
 
     <string name="carlink_diag_bt_perm_ok">Dovoljenje za Bluetooth je dodeljeno</string>
     <string name="carlink_diag_bt_perm_missing">Dovoljenje za Bluetooth ni dodeljeno</string>
-    <string name="carlink_diag_bt_perm_body">CarLink ga potrebuje, da najde vaše telefone in začne brezžične povezave.</string>
+    <string name="carlink_diag_bt_perm_body">CarPlay ga potrebuje, da najde vaše telefone in začne brezžične povezave.</string>
 
     <plurals name="carlink_diag_phones_count">
         <item quantity="one">%1$d seznanjen telefon</item>
@@ -97,7 +97,7 @@
         <item quantity="few">%1$d seznanjeni telefoni</item>
         <item quantity="other">%1$d seznanjenih telefonov</item>
     </plurals>
-    <string name="carlink_diag_phones_body">CarLink za vsakega izbere CarPlay ali Android Auto.</string>
+    <string name="carlink_diag_phones_body">CarPlay za vsakega izbere CarPlay ali Android Auto.</string>
     <plurals name="carlink_diag_phones_unknown">
         <item quantity="one">Vrsta %1$d telefona še ni znana. Enkrat ga povežite, da se prepozna.</item>
         <item quantity="two">Vrsta %1$d telefonov še ni znana. Vsakega enkrat povežite, da se prepozna.</item>
@@ -127,18 +127,18 @@
 
     <string name="carlink_diag_notif_ok">Obvestila so dovoljena</string>
     <string name="carlink_diag_notif_missing">Obvestila niso dovoljena</string>
-    <string name="carlink_diag_notif_body">CarLink z obvestilom sporoči, ko je telefon pripravljen.</string>
+    <string name="carlink_diag_notif_body">CarPlay z obvestilom sporoči, ko je telefon pripravljen.</string>
 
     <string name="carlink_diag_privacy_ok">Dostop do mikrofona in kamere je vklopljen</string>
     <string name="carlink_diag_privacy_off">Dostop do mikrofona ali kamere je izklopljen</string>
     <string name="carlink_diag_privacy_body">Android blokira telefone na USB, dokler sta ti stikali v hitrih nastavitvah izklopljeni. Vklopite ju in telefon znova priključite.</string>
     <string name="carlink_diag_overlay_ok">Prikaz čez druge aplikacije je dovoljen</string>
     <string name="carlink_diag_overlay_missing">Prikaz čez druge aplikacije ni dovoljen</string>
-    <string name="carlink_diag_overlay_body">Prikaže plavajoči preklopnik in CarLinku omogoči, da odpre CarPlay ali Android Auto, ko se telefon poveže v ozadju.</string>
+    <string name="carlink_diag_overlay_body">Prikaže plavajoči preklopnik in CarPlayu omogoči, da odpre CarPlay ali Android Auto, ko se telefon poveže v ozadju.</string>
 
     <string name="carlink_diag_battery_ok">Optimizacija baterije je izklopljena</string>
     <string name="carlink_diag_battery_on">Optimizacija baterije je vklopljena</string>
-    <string name="carlink_diag_battery_body">Android lahko CarLink v ozadju ustavi in zgreši povezovanje telefona.</string>
+    <string name="carlink_diag_battery_body">Android lahko CarPlay v ozadju ustavi in zgreši povezovanje telefona.</string>
 
     <string name="carlink_diag_usb_ok">Gostitelj USB je podprt</string>
     <string name="carlink_diag_usb_ok_body">Telefoni se lahko povežejo s kablom.</string>
@@ -162,33 +162,33 @@
     <string name="carlink_diag_decoder_detail">%1$s, do %2$s</string>
 
     <!-- Summary under the title -->
-    <string name="carlink_diag_summary_body">CarLink to napravo znova preveri vsakič, ko odprete to stran.</string>
+    <string name="carlink_diag_summary_body">CarPlay to napravo znova preveri vsakič, ko odprete to stran.</string>
     <string name="carlink_diag_open_settings">Odpri Nastavitve</string>
 
     <!-- Connection log: the engines’ and CarLink’s recent activity, newest first -->
     <string name="carlink_diag_log_title">Dnevnik povezav</string>
-    <string name="carlink_diag_log_body">Nedavna dejavnost CarPlaya, Android Auto in CarLinka, najnovejša najprej. Naslovi so skriti.</string>
+    <string name="carlink_diag_log_body">Nedavna dejavnost CarPlaya, Android Auto in CarPlaya, najnovejša najprej. Naslovi so skriti.</string>
     <string name="carlink_diag_log_filter_all">Vse</string>
     <string name="carlink_diag_log_share">Deli dnevnik</string>
     <string name="carlink_diag_log_copy">Kopiraj celoten dnevnik</string>
     <string name="carlink_diag_log_copied">Celoten dnevnik je kopiran. Prilepite ga v prijavo na GitHubu.</string>
-    <string name="carlink_diag_log_share_subject">Dnevnik povezav CarLink</string>
+    <string name="carlink_diag_log_share_subject">Dnevnik povezav CarPlay</string>
     <string name="carlink_diag_log_share_chooser">Deli dnevnik povezav</string>
     <string name="carlink_diag_log_loading">Branje dnevnikov …</string>
     <string name="carlink_diag_log_empty_title">Še ni dejavnosti povezav</string>
     <!-- %1$s is a filter name: CarPlay, Android Auto or CarLink. -->
     <string name="carlink_diag_log_empty_filtered">Od %1$s še ni ničesar</string>
-    <string name="carlink_diag_log_empty_body">Vrstice se prikažejo tukaj, ko se telefon poveže ali CarLink zažene CarPlay ali Android Auto.</string>
+    <string name="carlink_diag_log_empty_body">Vrstice se prikažejo tukaj, ko se telefon poveže ali CarPlay zažene CarPlay ali Android Auto.</string>
 
     <!-- ===== Report a problem on GitHub (Diagnostics, Home's failure states) ===== -->
     <string name="carlink_report_action">Prijavi na GitHubu</string>
     <string name="carlink_report_title">Prijavite težavo na GitHubu</string>
-    <string name="carlink_report_intro">CarLink na GitHubu odpre novo prijavo z izpolnjenimi temi podatki. Preverite jo v brskalniku, nato tapnite Submit.</string>
+    <string name="carlink_report_intro">CarPlay na GitHubu odpre novo prijavo z izpolnjenimi temi podatki. Preverite jo v brskalniku, nato tapnite Submit.</string>
     <string name="carlink_report_preparing">Pripravljanje poročila …</string>
     <string name="carlink_report_included">Kaj je vključeno</string>
     <!-- The issue's title. -->
     <string name="carlink_report_field_title">Naslov</string>
-    <string name="carlink_report_field_version">Različica CarLinka</string>
+    <string name="carlink_report_field_version">Različica CarPlaya</string>
     <string name="carlink_report_field_screen">Ta zaslon</string>
     <string name="carlink_report_field_phone">Telefon</string>
     <string name="carlink_report_field_projection">CarPlay ali Android Auto</string>
@@ -211,7 +211,7 @@
     <string name="carlink_report_public">To odpre javno prijavo, ki jo lahko prebere vsak. Naslovi in gesla so odstranjeni.</string>
     <string name="carlink_report_sign_in">Brskalnik mora biti prijavljen v GitHub. Prijavite se enkrat; prijava ostane.</string>
     <string name="carlink_report_full_log">Prijava vsebuje kratek del dnevnika. Tapnite Kopiraj celoten dnevnik in ga prilepite v prijavo ali pa priložite datoteko iz Deli dnevnik.</string>
-    <string name="carlink_report_update_first">Izšel je CarLink %1$s (vi imate %2$s). Prosimo, najprej posodobite: morda to že odpravi. Če težava ostane, jo prijavite iz nove različice.</string>
+    <string name="carlink_report_update_first">Izšel je CarPlay %1$s (vi imate %2$s). Prosimo, najprej posodobite: morda to že odpravi. Če težava ostane, jo prijavite iz nove različice.</string>
     <string name="carlink_report_update_action">Posodobi na %1$s</string>
     <string name="carlink_report_already_sent">To poročilo ste že poslali ob %1$s. Vsako poročilo odpre novo prijavo: znova ga pošljite samo, če se je kaj spremenilo, ali pa dopolnite prijavo, ki ste jo odprli.</string>
     <string name="carlink_report_open_again">Pošlji znova</string>
@@ -228,14 +228,14 @@
     <string name="carlink_diag_clock_body">Datum je daleč v preteklosti, kot po zagonu brez omrežnega časa. Posodobitve in nekatere povezave lahko ne uspejo; nastavite datum ali pustite, da avtoradio dobi omrežni čas.</string>
     <string name="carlink_diag_storage_ok">Dovolj prostega prostora</string>
     <string name="carlink_diag_storage_low">Pomnilnik je skoraj poln</string>
-    <string name="carlink_diag_storage_body">Prostega je manj kot 100 MB. CarLink morda ne bo mogel shraniti nastavitev, dnevnikov ali datotek za nastavitev CarPlaya.</string>
+    <string name="carlink_diag_storage_body">Prostega je manj kot 100 MB. CarPlay morda ne bo mogel shraniti nastavitev, dnevnikov ali datotek za nastavitev CarPlaya.</string>
     <string name="carlink_diag_vpn_ok">Ni drugega VPN-ja</string>
     <string name="carlink_diag_vpn_other">Vklopljen je drug VPN</string>
     <string name="carlink_diag_vpn_body">CarPlay prek kabla potrebuje Androidovo mesto za VPN. Med vožnjo izklopite drug VPN ali njegovo možnost Vedno vklopljeno.</string>
     <string name="carlink_diag_competing_ok">Ni druge aplikacije za projekcijo telefona</string>
     <string name="carlink_diag_competing_found">Nameščena je druga aplikacija za projekcijo telefona</string>
-    <string name="carlink_diag_competing_body">%1$s lahko pred CarLinkom prevzame Bluetooth vašega telefona, USB ali povezavo Wi-Fi Direct. Če se CarLink ne more povezati, jo onemogočite. Če je Onemogoči sivo, jo prisilno ustavite in poskusite znova; morda se znova zažene z avtoradiem.</string>
-    <string name="carlink_diag_competing_zlink_body">%1$s lahko pred CarLinkom prevzame Bluetooth vašega telefona, USB ali povezavo Wi-Fi Direct. zLink avtoradia prevzame vrata USB, ko je priključen telefon: začasno ga ustavite. Znova ga lahko vklopite v Nastavitve › Povezava.</string>
+    <string name="carlink_diag_competing_body">%1$s lahko pred CarPlayom prevzame Bluetooth vašega telefona, USB ali povezavo Wi-Fi Direct. Če se CarPlay ne more povezati, jo onemogočite. Če je Onemogoči sivo, jo prisilno ustavite in poskusite znova; morda se znova zažene z avtoradiem.</string>
+    <string name="carlink_diag_competing_zlink_body">%1$s lahko pred CarPlayom prevzame Bluetooth vašega telefona, USB ali povezavo Wi-Fi Direct. zLink avtoradia prevzame vrata USB, ko je priključen telefon: začasno ga ustavite. Znova ga lahko vklopite v Nastavitve › Povezava.</string>
     <string name="carlink_diag_pause_zlink">Začasno ustavi zLink</string>
     <string name="carlink_report_qr_with_log">Podrobnosti kot besedilo</string>
     <string name="carlink_report_qr_simple">Povezava do strani prijave</string>
@@ -255,7 +255,7 @@
     <string name="carlink_about_aa_engine">Pogon Android Auto</string>
     <string name="carlink_about_device">Ta naprava</string>
     <string name="carlink_about_licenses">Odprtokodne licence</string>
-    <string name="carlink_about_licenses_body">CarLink je prosto programje z licenco GNU AGPL v3.</string>
+    <string name="carlink_about_licenses_body">CarPlay je prosto programje z licenco GNU AGPL v3.</string>
     <string name="carlink_about_credits">Zasluge</string>
     <string name="carlink_about_credits_body">DiPlay, DiAuto, Open Headunit, headunit in drugi</string>
     <string name="carlink_about_source">Izvorna koda</string>
@@ -266,13 +266,13 @@
     <string name="carlink_about_qr_a11y">Koda QR za %1$s</string>
     <!-- Heading of the trademark notes. -->
     <string name="carlink_about_legal">Blagovne znamke</string>
-    <string name="carlink_about_trademarks">CarPlay je blagovna znamka družbe Apple Inc. Android Auto je blagovna znamka družbe Google LLC. CarLink ni povezan z družbama Apple ali Google in ga ne podpirata.</string>
+    <string name="carlink_about_trademarks">CarPlay je blagovna znamka družbe Apple Inc. Android Auto je blagovna znamka družbe Google LLC. CarPlay ni povezan z družbama Apple ali Google in ga ne podpirata.</string>
     <string name="carlink_about_not_certified">Pogon CarPlay (DiPlay) ni izdelek s certifikatom družbe Apple.</string>
-    <string name="carlink_about_byd">BYD in DiLink pripadata svojemu lastniku. CarLink ni povezan z družbo BYD in ga ta ne podpira.</string>
+    <string name="carlink_about_byd">BYD in DiLink pripadata svojemu lastniku. CarPlay ni povezan z družbo BYD in ga ta ne podpira.</string>
     <string name="carlink_about_close">Zapri</string>
 
     <!-- Licenses sheet -->
-    <string name="carlink_about_licenses_intro">CarLink združuje pogon CarPlay DiPlay (GNU GPL v3) in pogon Android Auto DiAuto (GNU AGPL v3). Združeno delo se distribuira pod licenco GNU Affero General Public License, različica 3. Pod temi pogoji ga lahko kopirate, spreminjate in delite. Na voljo je brez kakršne koli garancije.</string>
+    <string name="carlink_about_licenses_intro">CarPlay združuje pogon CarPlay DiPlay (GNU GPL v3) in pogon Android Auto DiAuto (GNU AGPL v3). Združeno delo se distribuira pod licenco GNU Affero General Public License, različica 3. Pod temi pogoji ga lahko kopirate, spreminjate in delite. Na voljo je brez kakršne koli garancije.</string>
     <string name="carlink_about_licenses_source">Licenca vam daje pravico do celotne izvorne kode. Kode QR na strani O aplikaciji vodijo do izvorne kode obeh pogonov.</string>
     <string name="carlink_about_components">Komponente</string>
     <string name="carlink_about_read_agpl">GNU Affero General Public License v3</string>
@@ -348,7 +348,7 @@
     <string name="carlink_diag_call_test_clipped">Končano, a vaš glas je dosegel polno skalo in je lahko popačen: znižajte raven mikrofona.</string>
     <string name="carlink_diag_call_test_silent">Nič se ni slišalo. Mikrofon morda zaseda avto ali druga aplikacija.</string>
     <string name="carlink_diag_call_test_failed">Mikrofona ni bilo mogoče odpreti.</string>
-    <string name="carlink_diag_call_test_permission">CarLink potrebuje dovoljenje za mikrofon (glejte preverjanja zgoraj).</string>
+    <string name="carlink_diag_call_test_permission">CarPlay potrebuje dovoljenje za mikrofon (glejte preverjanja zgoraj).</string>
     <string name="carlink_diag_call_test_busy">Ne med sejo: telefon uporablja mikrofon.</string>
     <!-- Concept E Diagnostics: the passed checks fold into one row. -->
     <plurals name="carlink_diag_checks_passed">

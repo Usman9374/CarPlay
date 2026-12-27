@@ -21,7 +21,7 @@ The index of CarLink's documentation: what each page covers and who it is for. S
 | [BUILDING.md](BUILDING.md) | Toolchain, build and test commands, CarPlay authentication files, the screenshot gallery, testing on a real device |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | The one-APK, two-process design, the modules, where each part of the connection layer lives |
 | [INTEGRATION.md](INTEGRATION.md) | Reusing the backend: the `:carlink-core` library, `CarLinkCore.install`, the host interface, a minimal launcher |
-| [RELEASING.md](RELEASING.md) | Versions, the signing key, `scripts/release.sh`, and what the in-app updater checks |
+| [RELEASING.md](RELEASING.md) | Versions, the signing key, `scripts/build-release.sh`, and what the in-app updater checks |
 | [VENDOR_CHANGES.md](VENDOR_CHANGES.md) | Every change made inside the vendored DiPlay and DiAuto engines, and how to audit them |
 | [LOW_END_PERFORMANCE.md](LOW_END_PERFORMANCE.md) | Measurements and rules for cheap head units: lite rendering, deferred start-up, smaller APK |
 | [perf/LEDGER.md](perf/LEDGER.md) | The performance loop: KPIs per device class, experiments (A/B, kill switch), backlog, field tests. `scripts/perf/analyze.py` reads its logs; it is a dev tool, not part of the app |
@@ -29,7 +29,6 @@ The index of CarLink's documentation: what each page covers and who it is for. S
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | How to build, test and submit a change; engine-edit rules; commit style |
 | [SECURITY.md](../SECURITY.md) | Reporting a vulnerability; the extractable CarPlay identity; update verification |
 | [dissection/DIPLAY.md](dissection/DIPLAY.md), [dissection/DIAUTO.md](dissection/DIAUTO.md) | How each engine works and fails (cited elsewhere as DP§… and DA§…) |
-| [`carlink-dev` skill](../.claude/skills/carlink-dev/SKILL.md), [`carlink-device` skill](../.claude/skills/carlink-device/SKILL.md) | The working rules and the device-test loop used in this repository |
 
 ## Design and research
 

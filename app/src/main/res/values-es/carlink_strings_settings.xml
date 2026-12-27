@@ -34,9 +34,9 @@
     <string name="carlink_settings_auto_usb">Conectar por USB automáticamente</string>
     <string name="carlink_settings_auto_usb_detail">Empieza en cuanto conectas un móvil con un cable USB</string>
     <string name="carlink_settings_start_boot">Abrir al encender el coche</string>
-    <string name="carlink_settings_start_boot_detail">CarLink se abre cuando se enciende el autorradio. En algunos autorradios, añade también CarLink a su lista de inicio automático.</string>
+    <string name="carlink_settings_start_boot_detail">CarPlay se abre cuando se enciende el autorradio. En algunos autorradios, añade también CarPlay a su lista de inicio automático.</string>
     <string name="carlink_settings_paused_title">La conexión automática está en pausa</string>
-    <string name="carlink_settings_paused_body">Has desconectado el móvil: CarLink no volverá a conectar solo hasta que tú lo hagas.</string>
+    <string name="carlink_settings_paused_body">Has desconectado el móvil: CarPlay no volverá a conectar solo hasta que tú lo hagas.</string>
     <string name="carlink_settings_resume">Reactivar</string>
 
     <string name="carlink_settings_group_wireless">Sin cables</string>
@@ -44,16 +44,16 @@
     <string name="carlink_settings_root_detail">Para autorradios rooteados. Concede sin preguntar todos los permisos de la configuración y mantiene el Wi-Fi rápido mientras hay un móvil conectado. En Android 7, además arregla un problema de red de CarPlay por USB. El gestor de root pregunta una vez.</string>
     <string name="carlink_settings_root_unavailable">No hay root o se ha denegado: el modo root queda desactivado.</string>
     <string name="carlink_settings_auto_hotspot">Encender el Wi-Fi del coche</string>
-    <string name="carlink_settings_auto_hotspot_detail">Si la conexión sin cables lo necesita, CarLink intenta encender el Wi-Fi del autorradio. Necesita el permiso «Modificar ajustes del sistema». Algunos autorradios también exigen la depuración.</string>
+    <string name="carlink_settings_auto_hotspot_detail">Si la conexión sin cables lo necesita, CarPlay intenta encender el Wi-Fi del autorradio. Necesita el permiso «Modificar ajustes del sistema». Algunos autorradios también exigen la depuración.</string>
     <string name="carlink_settings_auto_hotspot_permission">Permitir «Modificar ajustes del sistema»</string>
-    <string name="carlink_settings_auto_hotspot_permission_detail">Aún sin permiso: CarLink no puede encender el Wi-Fi</string>
+    <string name="carlink_settings_auto_hotspot_permission_detail">Aún sin permiso: CarPlay no puede encender el Wi-Fi</string>
     <!-- On an engine setting whose edit also leaves the chosen preset (core settings Overrides). -->
     <string name="carlink_settings_overrides_picture">Si lo cambias, Calidad de imagen pasa a Personalizada.</string>
     <string name="carlink_settings_overrides_size">Si lo cambias, el tamaño (en Pantalla) pasa a Personalizado.</string>
     <string name="carlink_settings_external_bt">Sin cables por el Bluetooth del autorradio (en pruebas)</string>
     <string name="carlink_settings_external_bt_detail">Este autorradio tiene su propio Bluetooth. Android Auto y CarPlay sin cables lo usan para llegar a tu móvil (activado por defecto). Desactívalo si la conexión sin cables va mal; el USB sigue funcionando. Se aplica en la próxima conexión.</string>
     <string name="carlink_settings_use_stereo_bt">Usar siempre el Bluetooth del autorradio</string>
-    <string name="carlink_settings_use_stereo_bt_detail">CarPlay y Android Auto sin cables pasan siempre por el Bluetooth del autorradio, aunque el móvil también esté vinculado con esta pantalla. Desactivado: decide CarLink. Se aplica en la próxima conexión.</string>
+    <string name="carlink_settings_use_stereo_bt_detail">CarPlay y Android Auto sin cables pasan siempre por el Bluetooth del autorradio, aunque el móvil también esté vinculado con esta pantalla. Desactivado: decide CarPlay. Se aplica en la próxima conexión.</string>
     <string name="carlink_settings_external_bt_overridden">El inicio está puesto para usar el Bluetooth de esta pantalla: este ajuste no tiene efecto. Cámbialo en Inicio › Bluetooth.</string>
     <string name="carlink_settings_external_bt_fyt_note">Primero inhabilita la aplicación «Car Link» del autorradio (com.syu.carlink) en Ajustes de Android › Aplicaciones.</string>
     <!-- How the phone and this screen reach each other. -->
@@ -71,17 +71,17 @@
 
     <string name="carlink_settings_hotspot">Wi-Fi del coche</string>
     <string name="carlink_settings_hotspot_detail">Nombre y contraseña del Wi-Fi que crea el coche</string>
-    <string name="carlink_settings_hotspot_sheet_body">CarLink los lee del coche cuando puede y se los da a tu móvil. Si los cambias aquí, CarLink también cambia el Wi-Fi del coche, cuando Android lo permite.</string>
+    <string name="carlink_settings_hotspot_sheet_body">CarPlay los lee del coche cuando puede y se los da a tu móvil. Si los cambias aquí, CarPlay también cambia el Wi-Fi del coche, cuando Android lo permite.</string>
     <string name="carlink_settings_hotspot_read">Leer del coche</string>
     <string name="carlink_settings_hotspot_reading">Leyendo el Wi-Fi del coche…</string>
-    <string name="carlink_settings_hotspot_unreadable">Este autorradio no deja que CarLink lea su Wi-Fi. Escribe el nombre y la contraseña tal como aparecen en los ajustes del coche.</string>
+    <string name="carlink_settings_hotspot_unreadable">Este autorradio no deja que CarPlay lea su Wi-Fi. Escribe el nombre y la contraseña tal como aparecen en los ajustes del coche.</string>
     <string name="carlink_settings_hotspot_applied">El Wi-Fi del coche ya usa este nombre y contraseña</string>
-    <string name="carlink_settings_hotspot_not_applied">Guardado en CarLink. Este autorradio no deja cambiar su Wi-Fi: pon el mismo nombre y contraseña en los ajustes del coche.</string>
+    <string name="carlink_settings_hotspot_not_applied">Guardado en CarPlay. Este autorradio no deja cambiar su Wi-Fi: pon el mismo nombre y contraseña en los ajustes del coche.</string>
     <string name="carlink_settings_same_wifi">Misma red Wi-Fi</string>
     <string name="carlink_settings_same_wifi_detail">El router al que se conectan el coche y el móvil</string>
     <string name="carlink_settings_same_wifi_wired">Por cable de red (Ethernet)</string>
     <string name="carlink_settings_same_wifi_wired_detail">Solo CarPlay. La pantalla está conectada al router con un cable de red (adaptador USB); el iPhone sigue usando el Wi-Fi de arriba.</string>
-    <string name="carlink_settings_same_wifi_sheet_body">El coche ya tiene que estar en este Wi-Fi. CarLink le pide a tu móvil por Bluetooth que se conecte.</string>
+    <string name="carlink_settings_same_wifi_sheet_body">El coche ya tiene que estar en este Wi-Fi. CarPlay le pide a tu móvil por Bluetooth que se conecte.</string>
     <string name="carlink_settings_wifi_connected_now">Conectado ahora</string>
     <string name="carlink_settings_wifi_saved">Guardado</string>
     <string name="carlink_settings_wifi_add">Añadir red</string>
@@ -103,7 +103,7 @@
     <string name="carlink_settings_bluetooth_screen">Ajustes de Bluetooth</string>
     <string name="carlink_settings_bluetooth_detail">Abre los ajustes de Bluetooth de Android</string>
     <string name="carlink_settings_permissions">Permisos de la app</string>
-    <string name="carlink_settings_permissions_detail">Revisa lo que CarLink puede usar</string>
+    <string name="carlink_settings_permissions_detail">Revisa lo que CarPlay puede usar</string>
 
     <!-- Display -->
     <string name="carlink_settings_group_projection">CarPlay y Android Auto</string>
@@ -153,7 +153,7 @@
     <!-- Sound -->
     <string name="carlink_settings_group_sound">Sonido</string>
     <string name="carlink_settings_sound">El sonido sale</string>
-    <string name="carlink_settings_sound_carlink">Por CarLink</string>
+    <string name="carlink_settings_sound_carlink">Por CarPlay</string>
     <string name="carlink_settings_sound_bluetooth">Por el Bluetooth del coche</string>
     <string name="carlink_settings_sound_carlink_detail">Todo el sonido sale del autorradio. Recomendado.</string>
     <string name="carlink_settings_sound_bluetooth_detail">La música va por el Bluetooth del propio coche.</string>
@@ -203,19 +203,19 @@
     <string name="carlink_settings_share_battery">Enviar la batería al móvil</string>
     <string name="carlink_settings_share_battery_detail">Mapas de Apple (CarPlay) avisa cuando queda poca y propone cargadores. Google Maps (Android Auto) planifica paradas de carga. Google Maps recibe el nivel y el tamaño de la batería y la temperatura exterior</string>
     <string name="carlink_settings_battery_check">Lectura de la batería</string>
-    <string name="carlink_settings_battery_check_detail">Toca para comprobar. Si el coche pide autorizar a CarLink, elige Permitir en la pantalla del coche</string>
+    <string name="carlink_settings_battery_check_detail">Toca para comprobar. Si el coche pide autorizar a CarPlay, elige Permitir en la pantalla del coche</string>
     <!-- Button: read the car's battery now. -->
     <string name="carlink_settings_battery_check_tap">Comprobar</string>
     <string name="carlink_settings_battery_checking">Comprobando…</string>
     <string name="carlink_settings_battery_ready">Listo: %1$d %%</string>
     <string name="carlink_settings_battery_no_reading">Conectado, aún sin datos</string>
-    <string name="carlink_settings_battery_approve">Autoriza a CarLink en la pantalla del coche</string>
+    <string name="carlink_settings_battery_approve">Autoriza a CarPlay en la pantalla del coche</string>
     <string name="carlink_settings_battery_adb_off">Activa ADB por red</string>
     <string name="carlink_settings_battery_pairing">Este coche necesita vincular ADB</string>
     <string name="carlink_settings_battery_failed">No se pudo comprobar</string>
     <string name="carlink_settings_ev_model">Modelo de coche</string>
     <string name="carlink_settings_ev_model_detail">Indica el tamaño de la batería y el consumo, para las paradas de carga de Google Maps</string>
-    <string name="carlink_settings_ev_model_unknown_detail">Elige tu coche. Si no, Android Auto lo tratará como eléctrico cuando CarLink lea una carga del 50 % o más</string>
+    <string name="carlink_settings_ev_model_unknown_detail">Elige tu coche. Si no, Android Auto lo tratará como eléctrico cuando CarPlay lea una carga del 50 % o más</string>
     <string name="carlink_settings_ev_model_sheet_body">Google Maps usa la batería, el peso y la forma del coche para calcular la carga al llegar. Elige la batería de tu coche.</string>
     <string name="carlink_settings_ev_model_automatic">Automático</string>
     <string name="carlink_settings_ev_model_automatic_detail">El coche indica el tamaño de su batería</string>
@@ -235,7 +235,7 @@
 
     <!-- General -->
     <string name="carlink_settings_appearance">Apariencia</string>
-    <string name="carlink_settings_appearance_detail">Colores de las pantallas de CarLink</string>
+    <string name="carlink_settings_appearance_detail">Colores de las pantallas de CarPlay</string>
     <string name="carlink_settings_appearance_follow">Como el coche</string>
     <string name="carlink_settings_appearance_dark">Oscuro</string>
     <!-- Light colours. -->
@@ -248,7 +248,7 @@
     <string name="carlink_settings_layout_car_detail">Pantalla fija en el coche: botones grandes, la imagen nunca gira</string>
     <string name="carlink_settings_layout_handheld_detail">Un móvil o tableta como pantalla: tamaños normales, la imagen gira con el equipo</string>
     <string name="carlink_settings_rendering">Efectos visuales</string>
-    <string name="carlink_settings_rendering_detail">Luces y animaciones en las pantallas de CarLink</string>
+    <string name="carlink_settings_rendering_detail">Luces y animaciones en las pantallas de CarPlay</string>
     <string name="carlink_settings_rendering_auto">Automático</string>
     <!-- All visual effects. -->
     <string name="carlink_settings_rendering_full">Completos</string>
@@ -258,8 +258,8 @@
     <string name="carlink_settings_rendering_auto_value">Automático · %1$s</string>
     <string name="carlink_settings_rendering_auto_detail_lite">Reducidos: este equipo tiene poca memoria o poca potencia</string>
     <string name="carlink_settings_rendering_auto_detail_full">Completos en este equipo</string>
-    <string name="carlink_settings_carlink_size">Tamaño del texto de CarLink</string>
-    <string name="carlink_settings_carlink_size_detail">Tamaño de las pantallas de CarLink</string>
+    <string name="carlink_settings_carlink_size">Tamaño del texto de CarPlay</string>
+    <string name="carlink_settings_carlink_size_detail">Tamaño de las pantallas de CarPlay</string>
     <string name="carlink_settings_group_help">Ayuda</string>
     <string name="carlink_settings_diagnostics">Diagnóstico</string>
     <plurals name="carlink_settings_lab_taps">
@@ -273,7 +273,7 @@
     <string name="carlink_settings_advanced">Avanzado</string>
     <string name="carlink_settings_lab_detail">Opciones de prueba. Si una conexión deja de funcionar, desactívalas primero.</string>
     <string name="carlink_settings_floating_switcher">Botón flotante</string>
-    <string name="carlink_settings_floating_switcher_detail">Botón pequeño sobre CarPlay y Android Auto para cambiar de móvil, abrir CarLink o desconectar</string>
+    <string name="carlink_settings_floating_switcher_detail">Botón pequeño sobre CarPlay y Android Auto para cambiar de móvil, abrir CarPlay o desconectar</string>
     <string name="carlink_settings_floating_switcher_permission">Permitir mostrar sobre otras aplicaciones</string>
     <string name="carlink_settings_floating_switcher_permission_detail">Sin este permiso, el botón no puede aparecer</string>
     <!-- Settings › Car › Car brand (core settings/CarBrand), also the setup's car step. Brand names come from CarBrand.displayName. -->
@@ -294,16 +294,16 @@
     <string name="carlink_settings_car_byd_extras">Funciones DiLink</string>
     <string name="carlink_settings_car_byd_not_dilink">Esta pantalla no es una BYD DiLink: las funciones BYD no pueden funcionar aquí. Elige la marca de tu coche, u Otra.</string>
     <string name="carlink_settings_car_explain_byd">BYD añade funciones DiLink: indicaciones en el HUD y el cuadro, y los botones del volante de BYD.</string>
-    <string name="carlink_settings_car_explain_other">CarPlay y Android Auto funcionan como en cualquier coche. La marca solo sirve para nombrar el coche en CarLink.</string>
+    <string name="carlink_settings_car_explain_other">CarPlay y Android Auto funcionan como en cualquier coche. La marca solo sirve para nombrar el coche en CarPlay.</string>
     <!-- Settings › Car › Steering-wheel buttons (core settings/WheelKeys). -->
     <string name="carlink_wheel_keys">Botones del volante</string>
-    <string name="carlink_wheel_keys_detail">Enseña a CarLink los botones del volante para voz, llamadas y música en CarPlay y Android Auto</string>
+    <string name="carlink_wheel_keys_detail">Enseña a CarPlay los botones del volante para voz, llamadas y música en CarPlay y Android Auto</string>
     <!-- How many buttons are set. -->
     <plurals name="carlink_wheel_keys_value">
         <item quantity="one">%1$d asignado</item>
         <item quantity="other">%1$d asignados</item>
     </plurals>
-    <string name="carlink_wheel_keys_sheet_body">Toca Aprender y después pulsa el botón del volante. Algunos botones se los queda el autorradio: CarLink no puede aprenderlos.</string>
+    <string name="carlink_wheel_keys_sheet_body">Toca Aprender y después pulsa el botón del volante. Algunos botones se los queda el autorradio: CarPlay no puede aprenderlos.</string>
     <string name="carlink_wheel_action_voice">Asistente de voz</string>
     <string name="carlink_wheel_action_voice_detail">Siri o el Asistente de Google</string>
     <string name="carlink_wheel_action_answer">Contestar</string>
@@ -321,11 +321,11 @@
     <string name="carlink_wheel_action_down">Abajo</string>
     <string name="carlink_wheel_action_select">Aceptar (OK)</string>
     <string name="carlink_wheel_action_back">Atrás</string>
-    <string name="carlink_wheel_action_back_detail">Pulsa el botón Atrás del coche para aprenderlo; después actuará en el móvil, no en CarLink</string>
+    <string name="carlink_wheel_action_back_detail">Pulsa el botón Atrás del coche para aprenderlo; después actuará en el móvil, no en CarPlay</string>
     <!-- The Home screen of CarPlay or Android Auto. -->
     <string name="carlink_wheel_action_home">Inicio</string>
-    <string name="carlink_wheel_action_carlink">Menú CarLink</string>
-    <string name="carlink_wheel_action_carlink_detail">Abre y cierra el menú de CarLink sobre CarPlay o Android Auto; no llega al móvil</string>
+    <string name="carlink_wheel_action_carlink">Menú CarPlay</string>
+    <string name="carlink_wheel_action_carlink_detail">Abre y cierra el menú de CarPlay sobre CarPlay o Android Auto; no llega al móvil</string>
     <string name="carlink_wheel_action_home_detail">El botón de inicio de CarPlay o la pantalla de inicio de Android Auto</string>
     <!-- The learned key: its Android name and code, e.g. "MEDIA_NEXT · 87". -->
     <!-- %1$d = the button's number in Android -->
@@ -349,7 +349,7 @@
     <string name="carlink_settings_aa_on_screen_detail">Añade en el inicio un botón que abre Android Auto en este equipo, sin móvil. Necesita Android Auto 17.4 o posterior con el «servidor de unidad principal» iniciado en sus ajustes para desarrolladores; el inicio explica cómo.</string>
     <!-- Settings › General › Back up and Restore (ui/settings/SettingsBackup.kt). -->
     <string name="carlink_backup_action">Guardar los ajustes</string>
-    <string name="carlink_backup_detail">Guarda los ajustes de CarLink en un archivo, para recuperarlos más tarde o en otra pantalla</string>
+    <string name="carlink_backup_detail">Guarda los ajustes de CarPlay en un archivo, para recuperarlos más tarde o en otra pantalla</string>
     <string name="carlink_restore_action">Restaurar ajustes</string>
     <string name="carlink_restore_detail">Carga los ajustes de una copia de seguridad</string>
     <string name="carlink_backup_passwords_title">¿Incluir las contraseñas Wi-Fi?</string>
@@ -360,24 +360,24 @@
     <string name="carlink_backup_failed">No se pudo guardar la copia</string>
     <string name="carlink_restore_title">¿Restaurar los ajustes?</string>
     <plurals name="carlink_restore_body">
-        <item quantity="one">Los ajustes de CarLink se sustituyen por %1$d ajuste de esta copia. Tus móviles siguen vinculados.</item>
-        <item quantity="other">Los ajustes de CarLink se sustituyen por los %1$d ajustes de esta copia. Tus móviles siguen vinculados.</item>
+        <item quantity="one">Los ajustes de CarPlay se sustituyen por %1$d ajuste de esta copia. Tus móviles siguen vinculados.</item>
+        <item quantity="other">Los ajustes de CarPlay se sustituyen por los %1$d ajustes de esta copia. Tus móviles siguen vinculados.</item>
     </plurals>
     <!-- %2$s = the backup's date and time -->
     <plurals name="carlink_restore_body_dated">
-        <item quantity="one">Los ajustes de CarLink se sustituyen por %1$d ajuste de la copia del %2$s. Tus móviles siguen vinculados.</item>
-        <item quantity="other">Los ajustes de CarLink se sustituyen por los %1$d ajustes de la copia del %2$s. Tus móviles siguen vinculados.</item>
+        <item quantity="one">Los ajustes de CarPlay se sustituyen por %1$d ajuste de la copia del %2$s. Tus móviles siguen vinculados.</item>
+        <item quantity="other">Los ajustes de CarPlay se sustituyen por los %1$d ajustes de la copia del %2$s. Tus móviles siguen vinculados.</item>
     </plurals>
     <string name="carlink_restore_passwords_kept">La copia no tiene contraseñas Wi-Fi: las redes guardadas aquí conservan la suya; las nuevas la pedirán.</string>
     <string name="carlink_restore_confirm">Restaurar</string>
     <string name="carlink_restore_done">Ajustes restaurados</string>
     <string name="carlink_restore_error_title">No se puede restaurar este archivo</string>
-    <string name="carlink_restore_error_body">No es una copia de CarLink, o el archivo se ha modificado (%1$s). No se ha cambiado nada.</string>
+    <string name="carlink_restore_error_body">No es una copia de CarPlay, o el archivo se ha modificado (%1$s). No se ha cambiado nada.</string>
     <!-- The reason, inserted in brackets in carlink_restore_error_body. -->
     <string name="carlink_restore_problem_not_json">formato ilegible</string>
-    <string name="carlink_restore_problem_not_carlink">no es una copia de CarLink</string>
+    <string name="carlink_restore_problem_not_carlink">no es una copia de CarPlay</string>
     <!-- %1$s = the backup's version number -->
-    <string name="carlink_restore_problem_newer">la copia versión %1$s es de un CarLink más nuevo</string>
+    <string name="carlink_restore_problem_newer">la copia versión %1$s es de un CarPlay más nuevo</string>
     <!-- %1$s = a technical name in the file -->
     <string name="carlink_restore_problem_section">sección %1$s incorrecta</string>
     <string name="carlink_restore_problem_large">archivo demasiado grande</string>
@@ -391,10 +391,10 @@
     <string name="carlink_settings_advanced_general">Registros técnicos y contador de imágenes</string>
     <string name="carlink_settings_experimental">En pruebas</string>
     <string name="carlink_settings_board_mfi">Usar el chip MFi de este equipo</string>
-    <string name="carlink_settings_board_mfi_off">Para equipos con el chip de autenticación de Apple en su placa, como algunas «AI box». Desactivado: CarPlay se identifica con los archivos de CarLink.</string>
+    <string name="carlink_settings_board_mfi_off">Para equipos con el chip de autenticación de Apple en su placa, como algunas «AI box». Desactivado: CarPlay se identifica con los archivos de CarPlay.</string>
     <string name="carlink_settings_board_mfi_searching">Buscando el chip…</string>
-    <string name="carlink_settings_board_mfi_not_found">Ningún chip ha respondido en los buses I2C que CarLink puede abrir, así que CarPlay solo puede identificarse con los archivos de CarLink. Desactiva y vuelve a activar esta opción para buscar otra vez.</string>
-    <string name="carlink_settings_board_mfi_no_access">CarLink no puede abrir los buses I2C de este equipo (/dev/i2c-N), así que CarPlay solo puede identificarse con los archivos de CarLink. La aplicación necesita permiso para leer y escribir en ellos.</string>
+    <string name="carlink_settings_board_mfi_not_found">Ningún chip ha respondido en los buses I2C que CarPlay puede abrir, así que CarPlay solo puede identificarse con los archivos de CarPlay. Desactiva y vuelve a activar esta opción para buscar otra vez.</string>
+    <string name="carlink_settings_board_mfi_no_access">CarPlay no puede abrir los buses I2C de este equipo (/dev/i2c-N), así que CarPlay solo puede identificarse con los archivos de CarPlay. La aplicación necesita permiso para leer y escribir en ellos.</string>
     <string name="carlink_settings_board_mfi_found">Chip encontrado en %1$s. CarPlay se identifica con él.</string>
     <string name="carlink_settings_group_this_stereo">Este autorradio</string>
     <string name="carlink_settings_picture_more">Resolución, imágenes por segundo y vídeo</string>
@@ -403,12 +403,12 @@
     <!-- %1$s = one or more app names -->
     <string name="carlink_settings_other_apps_title">Desactiva %1$s</string>
     <string name="carlink_settings_pause_zlink">Pausar el zLink del autorradio</string>
-    <string name="carlink_settings_pause_zlink_detail">zLink se queda con el puerto USB al conectar un móvil y CarPlay por cable se corta. CarLink lo pone en pausa, incluso tras reiniciar. Desactiva esta opción antes de desinstalar CarLink si quieres recuperar zLink. Se aplica ya.</string>
+    <string name="carlink_settings_pause_zlink_detail">zLink se queda con el puerto USB al conectar un móvil y CarPlay por cable se corta. CarPlay lo pone en pausa, incluso tras reiniciar. Desactiva esta opción antes de desinstalar CarPlay si quieres recuperar zLink. Se aplica ya.</string>
     <string name="carlink_settings_act_as_zlink">Sustituir a zLink ante el autorradio</string>
-    <string name="carlink_settings_act_as_zlink_detail">Durante CarPlay, CarLink desconecta el teléfono Bluetooth del autorradio para que su pantalla de llamada no tape CarPlay, y lo reconecta al terminar. Si el autorradio tiene zLink, así puede enviar a CarPlay los botones de voz y llamada del volante. Se aplica ya.</string>
-    <string name="carlink_settings_other_apps_detail">Se queda con el móvil antes que CarLink. En su información, toca «Inhabilitar» o «Forzar detención».</string>
+    <string name="carlink_settings_act_as_zlink_detail">Durante CarPlay, CarPlay desconecta el teléfono Bluetooth del autorradio para que su pantalla de llamada no tape CarPlay, y lo reconecta al terminar. Si el autorradio tiene zLink, así puede enviar a CarPlay los botones de voz y llamada del volante. Se aplica ya.</string>
+    <string name="carlink_settings_other_apps_detail">Se queda con el móvil antes que CarPlay. En su información, toca «Inhabilitar» o «Forzar detención».</string>
     <string name="carlink_settings_daynight_projection">CarPlay y Android Auto</string>
-    <string name="carlink_settings_appearance_carlink">Pantallas de CarLink</string>
+    <string name="carlink_settings_appearance_carlink">Pantallas de CarPlay</string>
     <string name="carlink_settings_group_size">Tamaño</string>
     <string name="carlink_settings_sound_bluetooth_short">Bluetooth coche</string>
     <string name="carlink_settings_levels">Volúmenes</string>
@@ -424,7 +424,7 @@
     <string name="carlink_settings_backup_restore_detail">Guardar los ajustes en un archivo o recuperarlos</string>
     <!-- General › Language: shown only when CarLink has more than one language. -->
     <string name="carlink_settings_language">Idioma</string>
-    <string name="carlink_settings_language_detail">De las pantallas de CarLink. CarPlay y Android Auto usan el idioma de tu móvil.</string>
+    <string name="carlink_settings_language_detail">De las pantallas de CarPlay. CarPlay y Android Auto usan el idioma de tu móvil.</string>
     <!-- The first choice: CarLink follows the language of this screen's Android. -->
     <string name="carlink_settings_language_system">El del sistema</string>
 </resources>

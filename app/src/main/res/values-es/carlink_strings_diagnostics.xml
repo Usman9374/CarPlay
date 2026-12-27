@@ -72,8 +72,8 @@
     <string name="carlink_diag_stereo_bt_external_denied_body">Detectado: %1$s. El módulo está, pero Android impide que las apps lo usen: CarPlay y Android Auto sin cables no funcionan en este autorradio. Con un cable USB sí.</string>
     <string name="carlink_diag_stereo_bt_maybe">Puede que el autorradio tenga un Bluetooth aparte</string>
     <string name="carlink_diag_stereo_bt_maybe_body">Detectado: %1$s. Tu móvil está vinculado con el Bluetooth de Android: la conexión sin cables quizá funcione. Si no, usa un cable USB.</string>
-    <string name="carlink_diag_stereo_bt_proven_module">La última conexión sin cables fue por el Bluetooth del autorradio: CarLink usa ese.</string>
-    <string name="carlink_diag_stereo_bt_proven_own">La última conexión sin cables fue por el Bluetooth de Android: CarLink usa ese.</string>
+    <string name="carlink_diag_stereo_bt_proven_module">La última conexión sin cables fue por el Bluetooth del autorradio: CarPlay usa ese.</string>
+    <string name="carlink_diag_stereo_bt_proven_own">La última conexión sin cables fue por el Bluetooth de Android: CarPlay usa ese.</string>
     <string name="carlink_diag_stereo_bt_override_note">En Ajustes está activado «Sin cables por el Bluetooth del autorradio (en pruebas)».</string>
     <string name="carlink_diag_stereo_signal_service">hay un servicio Bluetooth del autorradio en marcha</string>
     <string name="carlink_diag_stereo_signal_fyt_setting">los ajustes del autorradio indican un Bluetooth externo</string>
@@ -87,13 +87,13 @@
 
     <string name="carlink_diag_bt_perm_ok">Permiso de Bluetooth concedido</string>
     <string name="carlink_diag_bt_perm_missing">Falta el permiso de Bluetooth</string>
-    <string name="carlink_diag_bt_perm_body">CarLink lo necesita para encontrar tus móviles y conectar sin cables.</string>
+    <string name="carlink_diag_bt_perm_body">CarPlay lo necesita para encontrar tus móviles y conectar sin cables.</string>
 
     <plurals name="carlink_diag_phones_count">
         <item quantity="one">%1$d móvil vinculado</item>
         <item quantity="other">%1$d móviles vinculados</item>
     </plurals>
-    <string name="carlink_diag_phones_body">CarLink elige CarPlay o Android Auto para cada uno.</string>
+    <string name="carlink_diag_phones_body">CarPlay elige CarPlay o Android Auto para cada uno.</string>
     <plurals name="carlink_diag_phones_unknown">
         <item quantity="one">Aún no se sabe el tipo de %1$d móvil. Conéctalo una vez.</item>
         <item quantity="other">Aún no se sabe el tipo de %1$d móviles. Conecta cada uno una vez.</item>
@@ -121,18 +121,18 @@
 
     <string name="carlink_diag_notif_ok">Notificaciones permitidas</string>
     <string name="carlink_diag_notif_missing">Notificaciones sin permiso</string>
-    <string name="carlink_diag_notif_body">CarLink te avisa con una notificación cuando un móvil está listo.</string>
+    <string name="carlink_diag_notif_body">CarPlay te avisa con una notificación cuando un móvil está listo.</string>
 
     <string name="carlink_diag_privacy_ok">Acceso a micrófono y cámara activado</string>
     <string name="carlink_diag_privacy_off">El micrófono o la cámara están bloqueados</string>
     <string name="carlink_diag_privacy_body">Android bloquea los móviles por USB mientras estos botones de los ajustes rápidos están apagados. Actívalos y vuelve a enchufar.</string>
     <string name="carlink_diag_overlay_ok">Mostrar sobre otras aplicaciones: permitido</string>
     <string name="carlink_diag_overlay_missing">Mostrar sobre otras aplicaciones: sin permiso</string>
-    <string name="carlink_diag_overlay_body">Muestra el botón flotante y deja que CarLink abra CarPlay o Android Auto cuando un móvil se conecta en segundo plano.</string>
+    <string name="carlink_diag_overlay_body">Muestra el botón flotante y deja que CarPlay abra CarPlay o Android Auto cuando un móvil se conecta en segundo plano.</string>
 
-    <string name="carlink_diag_battery_ok">Sin ahorro de batería para CarLink</string>
-    <string name="carlink_diag_battery_on">Ahorro de batería activo para CarLink</string>
-    <string name="carlink_diag_battery_body">Android puede cerrar CarLink en segundo plano y no ver que un móvil se conecta.</string>
+    <string name="carlink_diag_battery_ok">Sin ahorro de batería para CarPlay</string>
+    <string name="carlink_diag_battery_on">Ahorro de batería activo para CarPlay</string>
+    <string name="carlink_diag_battery_body">Android puede cerrar CarPlay en segundo plano y no ver que un móvil se conecta.</string>
 
     <string name="carlink_diag_usb_ok">El puerto USB sirve</string>
     <string name="carlink_diag_usb_ok_body">Puedes conectar móviles con cable.</string>
@@ -156,35 +156,35 @@
     <string name="carlink_diag_decoder_detail">%1$s, hasta %2$s</string>
 
     <!-- Summary under the title -->
-    <string name="carlink_diag_summary_body">CarLink revisa el equipo cada vez que abres esta página.</string>
+    <string name="carlink_diag_summary_body">CarPlay revisa el equipo cada vez que abres esta página.</string>
     <string name="carlink_diag_open_settings">Abrir Ajustes</string>
 
     <!-- Connection log: the engines’ and CarLink’s recent activity, newest first -->
     <string name="carlink_diag_log_title">Registro de conexión</string>
-    <string name="carlink_diag_log_body">Lo que han hecho CarPlay, Android Auto y CarLink, de lo más reciente a lo más antiguo. Las direcciones se ocultan.</string>
+    <string name="carlink_diag_log_body">Lo que han hecho CarPlay, Android Auto y CarPlay, de lo más reciente a lo más antiguo. Las direcciones se ocultan.</string>
     <string name="carlink_diag_log_filter_all">Todo</string>
     <string name="carlink_diag_log_share">Compartir registro</string>
     <string name="carlink_diag_log_copy">Copiar todo el registro</string>
     <string name="carlink_diag_log_copied">Registro copiado. Pégalo en tu informe de GitHub.</string>
-    <string name="carlink_diag_log_share_subject">Registro de conexión de CarLink</string>
+    <string name="carlink_diag_log_share_subject">Registro de conexión de CarPlay</string>
     <string name="carlink_diag_log_share_chooser">Compartir el registro de conexión</string>
     <string name="carlink_diag_log_loading">Leyendo el registro…</string>
     <string name="carlink_diag_log_empty_title">Aún no hay actividad</string>
     <!-- %1$s is a filter name: CarPlay, Android Auto or CarLink. -->
     <string name="carlink_diag_log_empty_filtered">Aún nada de %1$s</string>
-    <string name="carlink_diag_log_empty_body">Las líneas aparecen cuando un móvil se conecta o CarLink inicia CarPlay o Android Auto.</string>
+    <string name="carlink_diag_log_empty_body">Las líneas aparecen cuando un móvil se conecta o CarPlay inicia CarPlay o Android Auto.</string>
     <!-- First line of the shared log file: versions and device, e.g.
          "CarLink 0.1.0 (1) · DiPlay 0.2.15 · DiAuto 0.3.11 · BYD DiLink5 · Android 10". -->
 
     <!-- ===== Report a problem on GitHub (Diagnostics, Home's failure states) ===== -->
     <string name="carlink_report_action">Informar en GitHub</string>
     <string name="carlink_report_title">Informar de un problema en GitHub</string>
-    <string name="carlink_report_intro">CarLink abre en GitHub un informe ya rellenado. Revísalo en el navegador y toca «Submit».</string>
+    <string name="carlink_report_intro">CarPlay abre en GitHub un informe ya rellenado. Revísalo en el navegador y toca «Submit».</string>
     <string name="carlink_report_preparing">Preparando el informe…</string>
     <string name="carlink_report_included">Qué se envía</string>
     <!-- The issue's title. -->
     <string name="carlink_report_field_title">Título</string>
-    <string name="carlink_report_field_version">Versión de CarLink</string>
+    <string name="carlink_report_field_version">Versión de CarPlay</string>
     <string name="carlink_report_field_screen">Esta pantalla</string>
     <string name="carlink_report_field_phone">Móvil</string>
     <string name="carlink_report_field_projection">CarPlay o Android Auto</string>
@@ -203,7 +203,7 @@
     <string name="carlink_report_public">El informe será público: cualquiera podrá leerlo. Las direcciones y contraseñas se quitan.</string>
     <string name="carlink_report_sign_in">Inicia sesión en GitHub en el navegador. Basta con hacerlo una vez.</string>
     <string name="carlink_report_full_log">El informe solo lleva una parte del registro. Toca «Copiar todo el registro» y pégalo, o adjunta el archivo de «Compartir registro».</string>
-    <string name="carlink_report_update_first">Ha salido CarLink %1$s (tienes la %2$s). Actualiza primero: puede que ya esté arreglado. Si sigue fallando, informa desde la versión nueva.</string>
+    <string name="carlink_report_update_first">Ha salido CarPlay %1$s (tienes la %2$s). Actualiza primero: puede que ya esté arreglado. Si sigue fallando, informa desde la versión nueva.</string>
     <string name="carlink_report_update_action">Actualizar a %1$s</string>
     <string name="carlink_report_already_sent">Ya enviaste este informe a las %1$s. Cada envío abre uno nuevo: repítelo solo si algo ha cambiado, o añade datos al primero.</string>
     <string name="carlink_report_open_again">Enviar otra vez</string>
@@ -220,14 +220,14 @@
     <string name="carlink_diag_clock_body">La fecha es muy antigua, como tras arrancar sin red. Las actualizaciones y algunas conexiones pueden fallar. Pon la fecha o conecta el autorradio a internet.</string>
     <string name="carlink_diag_storage_ok">Hay espacio suficiente</string>
     <string name="carlink_diag_storage_low">Almacenamiento casi lleno</string>
-    <string name="carlink_diag_storage_body">Quedan menos de 100 MB libres. CarLink quizá no pueda guardar ajustes, registros o archivos de CarPlay.</string>
+    <string name="carlink_diag_storage_body">Quedan menos de 100 MB libres. CarPlay quizá no pueda guardar ajustes, registros o archivos de CarPlay.</string>
     <string name="carlink_diag_vpn_ok">Ninguna otra VPN</string>
     <string name="carlink_diag_vpn_other">Hay otra VPN activada</string>
     <string name="carlink_diag_vpn_body">CarPlay por cable usa la función VPN de Android. Antes de conducir, desactiva la otra VPN o su modo siempre activo.</string>
     <string name="carlink_diag_competing_ok">Ninguna otra app de CarPlay o Android Auto</string>
     <string name="carlink_diag_competing_found">Hay otra app de CarPlay o Android Auto instalada</string>
-    <string name="carlink_diag_competing_body">%1$s puede quedarse con el Bluetooth, el USB o el Wi-Fi Direct de tu móvil antes que CarLink. Si CarLink no conecta, inhabilítala. Si «Inhabilitar» está en gris, toca «Forzar detención» y prueba otra vez; puede arrancar de nuevo con el autorradio.</string>
-    <string name="carlink_diag_competing_zlink_body">%1$s puede quedarse con el Bluetooth, el USB o el Wi-Fi Direct de tu móvil antes que CarLink. El zLink del autorradio se queda con el puerto USB al conectar un móvil: ponlo en pausa. Puedes reactivarlo en Ajustes › Conexión.</string>
+    <string name="carlink_diag_competing_body">%1$s puede quedarse con el Bluetooth, el USB o el Wi-Fi Direct de tu móvil antes que CarPlay. Si CarPlay no conecta, inhabilítala. Si «Inhabilitar» está en gris, toca «Forzar detención» y prueba otra vez; puede arrancar de nuevo con el autorradio.</string>
+    <string name="carlink_diag_competing_zlink_body">%1$s puede quedarse con el Bluetooth, el USB o el Wi-Fi Direct de tu móvil antes que CarPlay. El zLink del autorradio se queda con el puerto USB al conectar un móvil: ponlo en pausa. Puedes reactivarlo en Ajustes › Conexión.</string>
     <string name="carlink_diag_pause_zlink">Pausar zLink</string>
     <string name="carlink_report_qr_with_log">Detalles en texto</string>
     <string name="carlink_report_qr_simple">Enlace al informe</string>
@@ -250,7 +250,7 @@
     <!-- Manufacturer and model, e.g. "BYD DiLink5". -->
     <!-- Android version and screen size in pixels, e.g. "Android 10 · 1920×1080 px". -->
     <string name="carlink_about_licenses">Licencias de código abierto</string>
-    <string name="carlink_about_licenses_body">CarLink es software libre con licencia GNU AGPL v3.</string>
+    <string name="carlink_about_licenses_body">CarPlay es software libre con licencia GNU AGPL v3.</string>
     <string name="carlink_about_credits">Agradecimientos</string>
     <string name="carlink_about_credits_body">DiPlay, DiAuto, Open Headunit, headunit y otros</string>
     <string name="carlink_about_source">Código fuente</string>
@@ -261,13 +261,13 @@
     <string name="carlink_about_qr_a11y">Código QR de %1$s</string>
     <!-- Heading of the trademark notes. -->
     <string name="carlink_about_legal">Marcas</string>
-    <string name="carlink_about_trademarks">CarPlay es una marca de Apple Inc. Android Auto es una marca de Google LLC. CarLink no está afiliado ni respaldado por Apple o Google.</string>
+    <string name="carlink_about_trademarks">CarPlay es una marca de Apple Inc. Android Auto es una marca de Google LLC. CarPlay no está afiliado ni respaldado por Apple o Google.</string>
     <string name="carlink_about_not_certified">El motor de CarPlay (DiPlay) no es un producto certificado por Apple.</string>
-    <string name="carlink_about_byd">BYD y DiLink pertenecen a su propietario. CarLink no está afiliado ni respaldado por BYD.</string>
+    <string name="carlink_about_byd">BYD y DiLink pertenecen a su propietario. CarPlay no está afiliado ni respaldado por BYD.</string>
     <string name="carlink_about_close">Cerrar</string>
 
     <!-- Licenses sheet -->
-    <string name="carlink_about_licenses_intro">CarLink reúne el motor de CarPlay DiPlay (GNU GPL v3) y el motor de Android Auto DiAuto (GNU AGPL v3). El conjunto se distribuye con la Licencia Pública General Affero de GNU, versión 3. Puedes copiarlo, modificarlo y compartirlo según sus condiciones. No tiene ninguna garantía.</string>
+    <string name="carlink_about_licenses_intro">CarPlay reúne el motor de CarPlay DiPlay (GNU GPL v3) y el motor de Android Auto DiAuto (GNU AGPL v3). El conjunto se distribuye con la Licencia Pública General Affero de GNU, versión 3. Puedes copiarlo, modificarlo y compartirlo según sus condiciones. No tiene ninguna garantía.</string>
     <string name="carlink_about_licenses_source">La licencia te da derecho al código fuente completo. Los códigos QR de la página «Acerca de» llevan al código de los dos motores.</string>
     <string name="carlink_about_components">Componentes</string>
     <string name="carlink_about_read_agpl">Licencia Pública General Affero de GNU v3</string>
@@ -343,7 +343,7 @@
     <string name="carlink_diag_call_test_clipped">Listo, pero tu voz llegó al máximo y puede distorsionar: baja el volumen del micrófono.</string>
     <string name="carlink_diag_call_test_silent">No se ha oído nada. El coche u otra app puede estar usando el micrófono.</string>
     <string name="carlink_diag_call_test_failed">No se pudo abrir el micrófono.</string>
-    <string name="carlink_diag_call_test_permission">CarLink necesita permiso para el micrófono (ver las Revisiones de arriba).</string>
+    <string name="carlink_diag_call_test_permission">CarPlay necesita permiso para el micrófono (ver las Revisiones de arriba).</string>
     <string name="carlink_diag_call_test_busy">Ahora no: el móvil está usando el micrófono.</string>
     <!-- Concept E Diagnostics: the passed checks fold into one row. -->
     <plurals name="carlink_diag_checks_passed">
@@ -380,7 +380,7 @@
     <string name="carlink_diag_fact_maker">Fabricante: %1$s (%2$s)</string>
     <string name="carlink_diag_fact_model">Modelo: %1$s (%2$s)</string>
     <!-- CarLink has no marketing name for this model code yet. -->
-    <string name="carlink_diag_fact_model_unknown">Modelo: %1$s (%2$s, desconocido para CarLink)</string>
+    <string name="carlink_diag_fact_model_unknown">Modelo: %1$s (%2$s, desconocido para CarPlay)</string>
     <!-- The phone's operating system: iOS 26.5 -->
     <string name="carlink_diag_fact_system">Sistema: %1$s (%2$s)</string>
     <string name="carlink_diag_fact_name">Nombre: %1$s (%2$s)</string>

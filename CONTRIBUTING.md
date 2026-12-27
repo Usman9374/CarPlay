@@ -1,44 +1,12 @@
-# Contributing to CarLink
+# Contributing
 
-How to build, test and submit a change to CarLink. Bug reports and ideas are welcome too: use the
-[issue forms](https://github.com/F-e-n-y-x/CarLink/issues/new/choose).
+Bug reports and ideas are welcome in the [issues](https://github.com/Usman9374/CarPlay/issues). For code:
 
-## Before you start
-
-- Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the app is put together and
-  [docs/BUILDING.md](docs/BUILDING.md) for the toolchain. The rules the code follows (one engine
-  at a time, adapters that only start the session they are given, settings written per session,
-  Android Auto in its own `:aa` process, no BYD behaviour outside the BYD profile) are in
-  [.claude/skills/carlink-dev/SKILL.md](.claude/skills/carlink-dev/SKILL.md).
-- For a larger change, open an issue first so the approach can be agreed.
-- English is the source language. UI text goes into string resources prefixed `carlink_`, never
-  hard-coded. Translations are welcome: one pull request per language, with a named checker. See
-  [docs/TRANSLATING.md](docs/TRANSLATING.md).
-
-## Build and test
-
-The project uses **no GitHub Actions or other CI**. Run the tests locally before every pull
-request:
-
-```sh
-S=.claude/skills/carlink-dev/scripts/dev.sh
-$S test     # resource-collision check + all five unit-test suites (app, carlink-core, engines)
-$S build    # debug APK (com.carlink.app.hudtest)
-```
-
-Without the helper script, the same commands are listed in
-[docs/BUILDING.md](docs/BUILDING.md#build-and-test). `SmoothVideoHostLifecycleTest` (DiPlay) is a
-known flaky timing test; rerun it when it is the only failure.
-
-- **UI changes:** check the screen at car-display size and at phone size (the emulator, or the
-  [screenshot gallery](docs/screenshots/README.md): `./gradlew --no-daemon :app:recordScreenshots`)
-  and look for clipped text, wrong colours and empty areas. Update the gallery images you change.
-- **Connection changes** (USB, Bluetooth, Wi-Fi Direct, Same Wi-Fi, the car hotspot): the
-  emulator has no Bluetooth or real Wi-Fi, so these are tested on a real tablet or head unit
-  ([docs/BUILDING.md › Testing on a device](docs/BUILDING.md#testing-on-a-device)). Say in the
-  pull request what you tested, on which screen and phone, and what you could not test.
-- **Release builds run R8.** Reflection, JNI or classes loaded by name need a narrow keep rule;
-  check with `dev.sh build-release`.
+- Read [CLAUDE.md](CLAUDE.md) for the rules the code follows and [docs/BUILDING.md](docs/BUILDING.md) for the tools and commands.
+  GitHub Actions runs the same tests on every push.
+- Never add a CarPlay key or certificate.
+- UI text goes into string resources prefixed `carlink_`, never hard-coded. Check a changed screen at 1024x600, 160 dpi.
+- Connection, call and microphone changes need a real stereo. Say what you tested, on which stereo and phone, and what you could not.
 
 ## Changing the engines
 

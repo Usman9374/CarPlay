@@ -33,18 +33,7 @@ import com.carlink.core.settings.CarLinkPreferences
 class SystemEventReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
-            in BOOT_ACTIONS -> {
-                val on = CarLinkPreferences(context).startOnBoot
-                // A wake can arrive while CarPlay or Android Auto is on screen (a stereo that only
-                // dimmed): Home must not cover the picture then.
-                val running = on && runCatching { Connection.get(context).state.value.isActive }.getOrDefault(false)
-                // #23: a report must show whether this stereo sends any wake broadcast at all.
-                EventLog.add("CarLink", "wake broadcast ${intent.action}; start with the car " +
-                    when { !on -> "off"; running -> "on: a session is running, Home stays behind"; else -> "on: opening Home" })
-                if (on && !running) CarLinkCore.config.host.openHome(context, CarLinkHost.OpenReason.BOOT)
-                // A phone left on the cable across ignition can be listed only seconds after the wake.
-                UsbWatcher.get(context).start()
-            }
+            in BOOT_ACTIONS -> CarStart.onWake(context, intent.action)
             BluetoothDevice.ACTION_ACL_CONNECTED -> onPhoneLink(context, intent, sdpDone = false)
             // Only delivered here on Android 7.x: since 8.0 an implicit ACTION_UUID never reaches
             // a manifest receiver, so the SDP answer is awaited at runtime (awaitSdp).

@@ -1,33 +1,17 @@
-# CarLink
+# CarPlay
 
-One Android app for car head units and tablets: an iPhone gets CarPlay (DiPlay engine,
-`vendor/diplay`), an Android phone gets Android Auto (DiAuto engine, `vendor/diauto`, `:aa`
-process), over USB or wirelessly.
+One Android app for car stereos: an iPhone gets CarPlay (DiPlay engine, `vendor/diplay`), an Android phone gets Android Auto (DiAuto
+engine, `vendor/diauto`, `:aa` process). Based on CarLink 1.1.1; its internal names (`com.carlink.*`, `carlink_*`) are kept on purpose.
 
-Before any work here, load the `carlink-dev` skill (`.claude/skills/carlink-dev/SKILL.md`): it has
-the architecture, the build and test loop (`.claude/skills/carlink-dev/scripts/dev.sh`), the vendor
-rules and the commit rules. Use `carlink-device` for anything tested on the user's tablet.
+Read [docs/ASSESSMENT.md](docs/ASSESSMENT.md) first, then [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## The engines' own agent files do not apply
+- **Never add a CarPlay key or certificate**, to the repository or to an APK, or a way to take one from another app. CarPlay signs in with the
+  stereo's own Apple chip. `scripts/check_no_keys.py` must pass.
+- Settings live in `app/.../ui/settings` and reach the engines through `UnifiedSettings` and `CarPlaySettings`, never through an engine's screens.
+- English is the source for texts: new strings go in `values/` with the `carlink_` prefix.
+- Change engine code only through small hooks marked `// CarPlay` (CarLink's are `// CarLink`), each with a row in `docs/VENDOR_CHANGES.md`.
+- `connection/SessionManager` is the only place that runs sessions; read its rules before touching a retry or an automatic start.
+- Release builds run R8: reflection, JNI or a class loaded by name needs a keep rule.
+- Connection, call and microphone changes can't be proven on the emulator. Say so, and add the check to `docs/TESTING.md`.
 
-`vendor/diplay/CLAUDE.md` and `vendor/diplay/AGENTS.md` are upstream DiPlay's instructions for the
-standalone DiPlay app. In CarLink they are reference only. Where they differ, CarLink's rules win:
-
-- Do not add settings to `DiPlayActivity` or any engine settings screen; the driver never sees
-  them. Settings live in CarLink's UI (`app/.../ui/settings`) and reach the engines through
-  `UnifiedSettings` and `CarPlaySettings`.
-- English is the source; translations are welcome, one pull request per language with a named checker
-  (`docs/TRANSLATING.md`). New CarLink strings go in `values/` with the `carlink_` prefix; don't add or
-  change a translation yourself, and never touch the engines' own `values-*` folders. Logs, the log
-  summary and issue reports stay English (`AppLanguage.english(context)`).
-- Change engine code only through small `// CarLink` hooks, each with a row in
-  `docs/VENDOR_CHANGES.md`. Update an engine with the upstream-diff procedure in that file, never
-  with `git subtree pull`.
-- Build and test with `dev.sh build` and `dev.sh test`, not DiPlay's CI command.
-
-## Facts that are easy to get wrong
-
-- Connection changes (USB, Bluetooth, Wi-Fi Direct, hotspot, same Wi-Fi) are not done until they
-  are verified on a real device; the emulator cannot test them. Say plainly when that was not done.
-- The CarPlay authentication files are never committed (`~/.carlink-private/`).
-- File modes are noise on this drive: `git config core.fileMode false` hides the 644→755 changes.
+Build and test: [docs/BUILDING.md](docs/BUILDING.md).
