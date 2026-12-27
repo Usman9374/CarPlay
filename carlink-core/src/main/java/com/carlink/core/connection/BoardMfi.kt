@@ -107,6 +107,7 @@ object BoardMfi {
             var result = look()
             // The stereo restarted since the driver allowed the chip: the file has its own permissions again.
             if (result !is Search.Found && !allowed(BoardMfiAccess.AUTOCHIPS_BUS) && BoardMfiAccess.again(app)) result = look()
+            if (result !is Search.Found) EventLog.add(TAG, "Board MFi chip: ${busFacts()}")
             _search.value = keep(app, result)
             // A start blocked on the missing offline identity can use the chip now.
             if (_search.value is Search.Found) Handler(Looper.getMainLooper()).post { Connection.get(app).onSettingsChanged() }
@@ -139,6 +140,14 @@ object BoardMfi {
 
     /** Whether the file permissions let CarLink use any bus: most stereos have none, and need no switch. */
     fun mayOpenABus(): Boolean = BUSES.any(::allowed)
+
+    /** Why the chip may be out of reach, for a shared log from a car without a computer (scripts/check-headunit.sh says more). */
+    private fun busFacts(): String {
+        val bus = File(BoardMfiAccess.AUTOCHIPS_BUS)
+        val enforcing = runCatching { File("/sys/fs/selinux/enforce").readText().trim() }.getOrNull()
+        return "autochips=${HeadUnitDetector.isAutochips} ${bus.path} exists=${bus.exists()} read=${bus.canRead()} write=${bus.canWrite()} " +
+            "openable=${BUSES.count(::allowed)} selinux=${when (enforcing) { "1" -> "enforcing"; "0" -> "permissive"; else -> "unreadable" }}"
+    }
 
     /** The bus file exists and its permissions let this app use it. */
     fun allowed(path: String): Boolean = File(path).run { canRead() && canWrite() }

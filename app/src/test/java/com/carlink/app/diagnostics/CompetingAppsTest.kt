@@ -8,7 +8,7 @@ import org.junit.Test
 class CompetingAppsTest {
     @Test fun vendorProjectionAppsAreNamed() {
         listOf("com.zjinnova.zlink", "com.syu.carlink", "cn.manstep.autokit", "net.easyconn.carman", "com.carbit.http",
-            "com.hpplay.happycast", "com.google.android.projection.sink", "com.autochips.carplayapp")
+            "com.hpplay.happycast", "com.google.android.projection.sink", "com.autochips.carplayapp", "com.carlink.app")
             .forEach { assertTrue(it, Checks.isCompeting(it)) }
     }
 
@@ -20,7 +20,7 @@ class CompetingAppsTest {
     }
 
     @Test fun ordinaryAppsAndAndroidAutoAreNot() {
-        listOf("com.google.android.projection.gearhead", "com.carlink.app", "com.spotify.music", "com.android.settings",
+        listOf("com.google.android.projection.gearhead", "com.spotify.music", "com.android.settings",
             "com.samsung.android.smartmirroring")
             .forEach { assertFalse(it, Checks.isCompeting(it)) }
     }

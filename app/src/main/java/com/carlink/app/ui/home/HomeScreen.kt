@@ -233,6 +233,8 @@ internal interface HomeActions {
     /** Picture becomes Light, and the phone connects again. */
     fun useLightPicture() = openHome()
     fun openPictureSettings() = openHome()
+    /** Settings › Connection, where the stereo's Apple chip is. */
+    fun openConnectionSettings() = openHome()
     /** Android's page of CarLink, with its permissions. */
     fun openAppPage() = openHome()
     /** Android's page of the Android Auto app: Force stop for its stuck head unit server (#221). */
