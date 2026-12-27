@@ -216,7 +216,7 @@ class ExternalBluetoothProbeTest {
         )
         val report = Stereo(apps = apps).probe()
         // The original CarLink is another app here: next to this one it answers the same iPhone.
-        assertEquals(listOf("com.carlink.app", "com.carlink.app.hudtest", "com.example.zlinkhelper", "com.syu.carlink", "com.zjinnova.zlink", "net.easyconn"),
+        assertEquals(listOf("com.carlink.app", "com.example.zlinkhelper", "com.syu.carlink", "com.zjinnova.zlink", "net.easyconn"),
             report.packages.map { it.packageName })
     }
 
